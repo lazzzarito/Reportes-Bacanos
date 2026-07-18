@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes Bacanos — Generador de Plantillas de Reportes Animales | BAC</title>
+    <meta name="description"
+        content="Herramienta gratuita de Bienestar Animal Cuba (BAC) para crear plantillas visuales de reportes de animales perdidos, en adopción, rescatados y más. Descarga y comparte en redes sociales.">
+    <meta name="keywords"
+        content="reportes animales, bienestar animal cuba, BAC, plantillas redes sociales, animales perdidos, adopción, rescate, Cuba">
+    <meta name="author" content="Bienestar Animal Cuba (BAC)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Reportes Bacanos">
+    <link rel="canonical" href="https://reportes-bacanos.vercel.app/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo-bac.png">
+    <link rel="apple-touch-icon" href="img/logo-bac.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Reportes Bacanos — Generador de Plantillas de Reportes Animales">
+    <meta property="og:description"
+        content="Herramienta gratuita de BAC para crear plantillas visuales de reportes de animales. Descarga y comparte en redes sociales.">
+    <meta property="og:image" content="img/logo-bac.png">
+    <meta property="og:image:alt" content="Reportes Bacanos — Bienestar Animal Cuba">
+    <meta property="og:url" content="https://reportes-bacanos.vercel.app/">
+    <meta property="og:site_name" content="Reportes Bacanos">
+    <meta property="og:locale" content="es_CU">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reportes Bacanos — Generador de Plantillas de Reportes Animales">
+    <meta name="twitter:description"
+        content="Herramienta gratuita de BAC para crear plantillas visuales de reportes de animales. Descarga y comparte en redes sociales.">
+    <meta name="twitter:image" content="img/logo-bac.png">
+    <meta name="twitter:site" content="@bac_org">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Resources -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Reportes Bacanos",
+        "description": "Herramienta gratuita de Bienestar Animal Cuba (BAC) para crear plantillas visuales de reportes de animales perdidos, en adopción, rescatados y más.",
+        "url": "https://reportes-bacanos.vercel.app/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "Bienestar Animal Cuba (BAC)",
+            "url": "https://bacuba.org",
+            "logo": "https://bacuba.org/wp-content/uploads/2023/04/logo-bac.png",
+            "sameAs": [
+                "https://instagram.com/bac_org",
+                "https://facebook.com/bacuba.org",
+                "https://twitter.com/bac_org"
+            ]
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <div class="bac-preloader" id="bac-preloader">
+        <img src="img/logo-bac.png" alt="BAC" class="bac-preloader-logo">
+    </div>
+    <header class="bac-header">
+        <div class="bac-header-inner">
+            <div class="bac-header-left">
+                <img src="img/logo-bac.png" alt="BAC" class="bac-header-logo">
+            </div>
+            <nav class="bac-header-right">
+                <a href="https://instagram.com/bac_org" target="_blank" rel="noopener noreferrer"
+                    class="bac-header-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://facebook.com/bacuba.org" target="_blank" rel="noopener noreferrer"
+                    class="bac-header-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/5352585075" target="_blank" rel="noopener noreferrer" class="bac-header-icon"
+                    title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://twitter.com/bac_org" target="_blank" rel="noopener noreferrer" class="bac-header-icon"
+                    title="Twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://bacuba.org/home/donate" target="_blank" rel="noopener noreferrer"
+                    class="bac-btn-donar"><i class="fas fa-heart"></i> <span>Donar</span></a>
+            </nav>
+        </div>
+    </header>
+    <div class="bac-hero-icons"><i class="fas fa-paw"></i></div>
+    <h1 class="bac-hero-title">Reportes Bacanos</h1>
+    <p class="bac-hero-sub">Crea plantillas de reportes para animales perdidos, en adopción, rescatados, maltratados,
+        etc. Completa el formulario, descarga la imagen y compártela en nuestras Redes Sociales o en el <a
+            href="https://wa.me/34607056994" target="_blank" rel="noopener noreferrer" class="bac-hero-link">Chat de
+            Reportes</a>.</p>
+    <div class="wpm-generator-wrapper">
+        <div class="wpm-layout">
+            <div class="wpm-form-panel">
+                <h2 class="wpm-titulo-form"><i class="fas fa-pen"></i> Nuevo Reporte</h2>
+
+                <div class="wpm-field-row">
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-tag"></i> Tipo de Reporte</label>
+                        <select id="wpm-estado" class="wpm-select">
+                            <option value="perdido" data-color="#026361" data-texto="#fff"
+                                data-icono="fa-circle-exclamation" data-header="¡AYÚDANOS A ENCONTRARLO!">Perdido
+                            </option>
+                            <option value="actualizacion" data-color="#2C6EB6" data-texto="#fff" data-icono="fa-rotate"
+                                data-header="ACTUALIZACIÓN">Actualizacion</option>
+                            <option value="adoptado" data-color="#702CB7" data-texto="#fff" data-icono="fa-heart"
+                                data-header="¡FELIZMENTE ADOPTADO!">Adoptado</option>
+                            <option value="adoptame" data-color="#AB076B" data-texto="#fff" data-icono="fa-paw"
+                                data-header="¡ADOPCIÓN RESPONSABLE!">Adoptame</option>
+                            <option value="evolucion" data-color="#3C5C1D" data-texto="#fff" data-icono="fa-chart-line"
+                                data-header="EVOLUCIÓN">Evolucion</option>
+                            <option value="fallecido" data-color="#2B2B2B" data-texto="#fff" data-icono="fa-dove"
+                                data-header="VOLASTE AL CIELO">Fallecido</option>
+                            <option value="hogar_temporal" data-color="#770286" data-texto="#fff" data-icono="fa-house"
+                                data-header="BUSCA HOGAR TEMPORAL">Hogar Temporal</option>
+                            <option value="medicamento" data-color="#3A1E02" data-texto="#fff" data-icono="fa-pills"
+                                data-header="NECESITA MEDICAMENTO">Medicamento</option>
+                            <option value="rescatado" data-color="#dcb62d" data-texto="#fff"
+                                data-icono="fa-hand-holding-heart" data-header="¡RESCATADO!">Rescatado</option>
+                            <option value="transporte" data-color="#8C5C00" data-texto="#fff" data-icono="fa-truck"
+                                data-header="BUSCA TRANSPORTE">Transporte</option>
+                            <option value="abandonado" data-color="#004992" data-texto="#fff" data-icono="fa-box-open"
+                                data-header="FUE ABANDONADO">Abandonado</option>
+                            <option value="accidentado" data-color="#910B0B" data-texto="#fff"
+                                data-icono="fa-truck-medical" data-header="ACCIDENTADO">Accidentado</option>
+                            <option value="atropello" data-color="#910B0B" data-texto="#fff" data-icono="fa-car-side"
+                                data-header="ATROPELLADO">Atropello</option>
+                            <option value="herido" data-color="#910B0B" data-texto="#fff" data-icono="fa-bandage"
+                                data-header="HERIDO">Herido</option>
+                            <option value="maltrato_animal" data-color="#910B0B" data-texto="#fff" data-icono="fa-ban"
+                                data-header="ALTO AL MALTRATO ANIMAL">Maltrato Animal</option>
+                            <option value="mutilacion" data-color="#910B0B" data-texto="#fff" data-icono="fa-bone"
+                                data-header="MUTILADO">Mutilacion</option>
+                            <option value="nodriza" data-color="#910B0B" data-texto="#fff" data-icono="fa-baby-bottle"
+                                data-header="BUSCA NODRIZA">Nodriza</option>
+                            <option value="rec_economica" data-color="#910B0B" data-texto="#fff"
+                                data-icono="fa-hand-holding-dollar" data-header="RECOLECCIÓN ECONÓMICA">Rec Economica
+                            </option>
+                        </select>
+                    </div>
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-calendar-alt"></i> Fecha del reporte</label>
+                        <input type="date" id="wpm-fecha-reporte" class="wpm-input">
+                    </div>
+                </div>
+
+                <div class="wpm-field-row">
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-paw"></i> Nombre del animalito <span
+                                class="wpm-obligatorio">*</span></label>
+                        <input type="text" id="wpm-nombre" class="wpm-input" placeholder="Ej: Max, Luna, etc.">
+                    </div>
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-calendar"></i> Edad aproximada <span
+                                class="wpm-obligatorio">*</span></label>
+                        <input type="text" id="wpm-edad" class="wpm-input" placeholder="Ej: 2 años, 3 meses">
+                    </div>
+                </div>
+
+                <div class="wpm-field-row">
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-venus-mars"></i> Sexo <span class="wpm-obligatorio">*</span></label>
+                        <select id="wpm-sexo" class="wpm-select">
+                            <option value="">No especifica</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Hembra">Hembra</option>
+                        </select>
+                    </div>
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-paw"></i> Especie <span class="wpm-opcional">(opcional)</span></label>
+                        <select id="wpm-especie" class="wpm-select">
+                            <option value="">No especifica</option>
+                            <option value="perro">Perro</option>
+                            <option value="gato">Gato</option>
+                            <option value="ave">Ave</option>
+                            <option value="reptil">Reptil</option>
+                            <option value="pez">Pez</option>
+                            <option value="conejo">Conejo</option>
+                            <option value="hamster">Hámster</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        <div class="wpm-field-extra" id="wpm-field-especie-otro" style="display:none">
+                            <input type="text" id="wpm-especie-otro" class="wpm-input"
+                                placeholder="Especifica la especie">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wpm-field-row">
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-ruler"></i> Raza <span class="wpm-opcional">(opcional)</span></label>
+                        <select id="wpm-raza" class="wpm-select">
+                            <option value="">No especifica</option>
+                        </select>
+                        <div class="wpm-field-extra" id="wpm-field-raza-otro" style="display:none">
+                            <input type="text" id="wpm-raza-otro" class="wpm-input" placeholder="Otra raza">
+                        </div>
+                    </div>
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-arrows-alt-v"></i> Tamaño <span class="wpm-obligatorio">*</span></label>
+                        <select id="wpm-tamano" class="wpm-select">
+                            <option value="">No especifica</option>
+                            <option value="Pequeño">Pequeño</option>
+                            <option value="Mediano">Mediano</option>
+                            <option value="Grande">Grande</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="wpm-field" id="wpm-field-sanitario">
+                    <label><i class="fas fa-check-circle"></i> Estado / Condición <span
+                            class="wpm-opcional">(opcional)</span></label>
+                    <div class="wpm-checkbox-group" id="wpm-estado-sanitario">
+                        <label class="wpm-checkbox-label" id="wpm-label-san1">
+                            <input type="checkbox" id="wpm-san1" value="">
+                            <span id="wpm-san1-text"></span>
+                        </label>
+                        <label class="wpm-checkbox-label" id="wpm-label-san2">
+                            <input type="checkbox" id="wpm-san2" value="">
+                            <span id="wpm-san2-text"></span>
+                        </label>
+                        <label class="wpm-checkbox-label" id="wpm-label-san3">
+                            <input type="checkbox" id="wpm-san3" value="">
+                            <span id="wpm-san3-text"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="wpm-field">
+                    <label><i class="fas fa-info-circle"></i> Señas particulares <span
+                            class="wpm-opcional">(opcional)</span></label>
+                    <textarea id="wpm-senias" class="wpm-textarea" rows="2"
+                        placeholder="Ej: Mancha blanca en el pecho, collar rojo"></textarea>
+                </div>
+
+                <div class="wpm-field" id="wpm-field-ultima-vez">
+                    <label><i class="fas fa-clock"></i> Última vez visto <span
+                            class="wpm-opcional">(opcional)</span></label>
+                    <input type="text" id="wpm-ultima-vez" class="wpm-input"
+                        placeholder="Ej: Hace 3 días, ayer a la tarde">
+                </div>
+
+                <div class="wpm-field-row">
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-map-marker-alt"></i> Provincia <span
+                                class="wpm-obligatorio">*</span></label>
+                        <select id="wpm-provincia" class="wpm-select">
+                            <option value="">Selecciona provincia</option>
+                        </select>
+                    </div>
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-map-pin"></i> Municipio <span class="wpm-obligatorio">*</span></label>
+                        <select id="wpm-municipio" class="wpm-select">
+                            <option value="">Selecciona municipio</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="wpm-field">
+                    <label><i class="fas fa-road"></i> Dirección de reparto <span
+                            class="wpm-opcional">(opcional)</span></label>
+                    <textarea id="wpm-direccion" class="wpm-textarea" rows="2"
+                        placeholder="Ej: Calle 123, entre A y B, reparto"></textarea>
+                </div>
+
+                <div class="wpm-field-row">
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-phone"></i> Teléfono de contacto <span
+                                class="wpm-obligatorio">*</span></label>
+                        <input type="tel" id="wpm-telefono" class="wpm-input" placeholder="Ej: +53 5X XXX XXXX">
+                    </div>
+                    <div class="wpm-field wpm-field-half">
+                        <label><i class="fas fa-user"></i> Tutor/a <span class="wpm-opcional">(opcional)</span></label>
+                        <input type="text" id="wpm-tutor" class="wpm-input" placeholder="Nombre del tutor">
+                    </div>
+                </div>
+
+                <div class="wpm-field">
+                    <label><i class="fas fa-image"></i> Fotos <span style="color:#e74c3c">*</span> <span
+                            class="wpm-opcional">(máx. 3, mín. 1)</span></label>
+                    <div class="wpm-cuadros-foto" id="wpm-cuadros-foto">
+                        <div class="wpm-cuadro-foto" data-idx="0"><i class="fas fa-plus"></i></div>
+                        <div class="wpm-cuadro-foto" data-idx="1"><i class="fas fa-plus"></i></div>
+                        <div class="wpm-cuadro-foto" data-idx="2"><i class="fas fa-plus"></i></div>
+                        <input type="file" id="wpm-fotos" accept="image/*" multiple>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wpm-preview-panel">
+                <div class="wpm-titulo-preview"><i class="fas fa-eye"></i> Vista Previa</div>
+                <div class="wpm-plantilla-contenedor" id="wpm-plantilla-contenedor">
+                    <div class="wpm-plantilla-scale" id="wpm-plantilla-scale">
+                        <div class="wpm-plantilla" id="wpm-plantilla">
+                            <div class="wpm-plantilla-header" id="wpm-plantilla-header" style="color:#fff">
+                                <div class="wpm-plantilla-header-left">
+                                    <i class="fas fa-circle-exclamation" id="wpm-plantilla-icono"></i>
+                                    <span id="wpm-plantilla-titulo">¡AYÚDANOS A ENCONTRARLO!</span>
+                                    <span id="wpm-plantilla-nombre"></span>
+                                </div>
+                                <div class="wpm-plantilla-header-right">
+                                    <span id="wpm-plantilla-fecha-header"></span>
+                                    <img class="wpm-plantilla-logo" id="wpm-plantilla-logo" src="img/logo-bac.png"
+                                        alt="BAC">
+                                </div>
+                            </div>
+
+                            <div class="wpm-plantilla-fotos" id="wpm-plantilla-fotos">
+                                <div class="wpm-fotos-placeholder">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Agrega 1-3 fotos</span>
+                                </div>
+                            </div>
+
+                            <div class="wpm-plantilla-datos" id="wpm-plantilla-datos">
+                                <div class="wpm-datos-grid">
+                                    <div class="wpm-dato">
+                                        <i class="fas fa-calendar"></i>
+                                        <span id="wpm-dato-edad">Edad</span>
+                                    </div>
+                                    <div class="wpm-dato">
+                                        <i class="fas fa-arrows-alt-v"></i>
+                                        <span id="wpm-dato-tamano">Tamaño</span>
+                                    </div>
+                                    <div class="wpm-dato">
+                                        <i class="fas fa-venus-mars"></i>
+                                        <span id="wpm-dato-sexo">Sexo</span>
+                                    </div>
+                                    <div class="wpm-dato wpm-dato-sanitario" id="wpm-dato-sanitario-wrapper">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span id="wpm-dato-sanitario"></span>
+                                    </div>
+                                    <div class="wpm-dato">
+                                        <i class="fas fa-location-dot"></i>
+                                        <span id="wpm-dato-zona">Ubicación</span>
+                                    </div>
+                                    <div class="wpm-dato">
+                                        <i class="fas fa-phone"></i>
+                                        <span id="wpm-dato-tel">Teléfono</span>
+                                    </div>
+                                </div>
+                                <div class="wpm-plantilla-datos-footer">
+                                    <span class="wpm-df-left"><i class="fab fa-instagram"></i> @bac_org</span>
+                                    <span class="wpm-df-center">Juntos por el Bienestar Animal</span>
+                                    <span class="wpm-df-right"><i class="fas fa-globe"></i> bacuba.org</span>
+                                </div>
+                            </div>
+                            <div class="wpm-dato-fecha" id="wpm-dato-fecha">--/--/----</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wpm-texto-gen">
+                    <label><i class="fas fa-align-left"></i> Texto para publicar</label>
+                    <textarea id="wpm-texto-generado" class="wpm-textarea-gen" rows="8"></textarea>
+                </div>
+
+                <div class="wpm-acciones">
+                    <button class="wpm-btn wpm-btn-descargar" id="wpm-btn-descargar">
+                        <i class="fas fa-download"></i> Descargar Plantilla
+                    </button>
+                    <button class="wpm-btn wpm-btn-copiar" id="wpm-btn-copiar">
+                        <i class="fas fa-copy"></i> Copiar Texto
+                    </button>
+                    <button class="wpm-btn wpm-btn-limpiar" id="wpm-btn-limpiar">
+                        <i class="fas fa-rotate-left"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="bac-footer">
+        <div class="bac-footer-inner">
+            <span>&copy; 2026 Bienestar Animal Cuba &mdash; <a href="#" target="_blank" rel="noopener noreferrer"
+                    class="bac-footer-link">Términos y Condiciones</a>.</span>
+            <span>Made with ❤️‍🔥 by <a href="https://1azarito.vercel.app" target="_blank" rel="noopener noreferrer"
+                    class="bac-footer-credit">1azarito</a></span>
+        </div>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.addEventListener('load', function () {
+            var preloader = document.getElementById('bac-preloader');
+            if (preloader) {
+                setTimeout(function () { preloader.classList.add('hidden'); }, 400);
+                setTimeout(function () { preloader.remove(); }, 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>
