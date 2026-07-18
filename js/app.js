@@ -1065,17 +1065,30 @@
 
         ocultarControlesDescarga();
 
-        var imgs = plantillaNode.querySelectorAll('img');
         var pendientes = 0;
+
+        function contarPendiente() { pendientes++; }
+        function restarPendiente() { pendientes--; }
+
+        var imgs = plantillaNode.querySelectorAll('img');
         for (var i = 0; i < imgs.length; i++) {
             if (!imgs[i].complete || imgs[i].naturalWidth === 0) {
-                pendientes++;
-                imgs[i].onload = function() {
-                    pendientes--;
-                };
-                imgs[i].onerror = function() {
-                    pendientes--;
-                };
+                contarPendiente();
+                imgs[i].onload = restarPendiente;
+                imgs[i].onerror = restarPendiente;
+            }
+        }
+
+        var bgImgs = plantillaNode.querySelectorAll('.wpm-foto-bg');
+        for (var i = 0; i < bgImgs.length; i++) {
+            var bgUrl = window.getComputedStyle(bgImgs[i]).backgroundImage;
+            var match = bgUrl.match(/url\(["']?([^"']+)["']?\)/);
+            if (match) {
+                contarPendiente();
+                var img = new Image();
+                img.onload = restarPendiente;
+                img.onerror = restarPendiente;
+                img.src = match[1];
             }
         }
 

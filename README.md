@@ -1,153 +1,77 @@
 # 🐾 Reportes Bacanos
 
-**Herramienta gratuita para crear plantillas de reportes de animales en redes sociales**
+**El creador de carteles que ayuda a salvar y proteger vidas de animales en Cuba.**
 
-Creada por [1azarito](1azarito.vercel.app) para [Bienestar Animal Cuba (BAC)](https://bacuba.org) — una iniciativa dedicada al bienestar y la protección animal en Cuba.
+Esta es una herramienta gratuita y solidaria creada por [1azarito](https://1azarito.vercel.app) para apoyar la hermosa labor de [Bienestar Animal Cuba (BAC)](https://bacuba.org). Nuestra misión es que cada animalito que necesite ayuda reciba la atención y difusión que se merece de la manera más rápida y bonita posible.
 
-![1784328623072](img/logo-bac.png)
-
----
-
-## ✨ ¿Qué es?
-
-Una aplicación web que te permite generar **plantillas visuales profesionales** para publicar reportes de animales perdidos, en adopción, rescatados y mucho más. Solo necesitas completar un formulario con los datos del animalito y la herramienta genera una imagen lista para compartir.
-
-### 📋 Tipos de reporte disponibles
-
-| Reporte                    | Descripción                        |
-| -------------------------- | ----------------------------------- |
-| 🔴 Perdido                 | Para buscar animales extraviados    |
-| 🐾 Adoptame                | Para publicar animales en adopción |
-| 💜 Adoptado                | Para celebrar adopciones exitosas   |
-| 🏠 Hogar temporal          | Buscar hogares transitorios         |
-| 🤝 Rescatado               | Animales que fueron rescatados      |
-| 📦 Abandonado              | Reportar animales abandonados       |
-| 🚨 Accidentado             | Emergencias veterinarias            |
-| 🚗 Atropello               | Atropellamientos                    |
-| 🩹 Herido                  | Animales heridos                    |
-| 🚫 Maltrato Animal         | Denuncias de maltrato               |
-| 🦴 Mutilado                | Animales mutilados                  |
-| 🍼 Busca Nodriza           | Buscar nodrizas                     |
-| 💊 Medicamento             | Necesitan medicamentos              |
-| 📈 Evolución              | Actualización de evolución        |
-| 🔄 Actualización          | Noticias generales                  |
-| 🚛 Busca Transporte        | Necesitan traslado                  |
-| 📊 Recolección Económica | Recaudación de fondos              |
-| 💀 Fallecido               | Despedidas                          |
+![Logo de Bienestar Animal Cuba](img/logo-bac.png)
 
 ---
 
-## 🚀 Versión Web Estática (Vercel / Netlify / GitHub Pages)
+## ✨ ¿Por qué usar Reportes Bacanos?
 
-Esta versión funciona como un sitio web **100% estático** — sin base de datos, sin servidor, sin WordPress. Solo archivos HTML, CSS y JavaScript.
+Cuando encontramos a un animalito herido, perdido o buscando un hogar, **cada minuto cuenta**. Un cartel desorganizado o difícil de leer puede pasar desapercibido en las redes sociales.
 
-### Estructura de archivos
-
-```
-├── index.html          ← Página principal
-├── css/
-│   └── styles.css      ← Estilos completos + iconos SVG
-├── js/
-│   ├── data.js         ← Datos: provincias, razas, estados
-│   └── app.js          ← Toda la lógica de la aplicación
-└── img/
-    ├── logo-bac.png    ← Logo de BAC
-    └── bg-generador.webp ← Fondo decorativo
-```
-
-### 🌐 Despliegue rápido
-
-#### Opción 1: Vercel (recomendado)
-
-1. Sube los archivos a un repositorio de GitHub
-2. Conecta el repositorio en [vercel.com](https://vercel.com)
-3. ¡Listo! Tu herramienta estará online en segundos
-
-#### Opción 2: Netlify
-
-1. Arrastra la carpeta del proyecto a [app.netlify.com/drop](https://app.netlify.com/drop)
-2. ¡Funciona al instante!
-
-#### Opción 3: GitHub Pages
-
-1. Sube los archivos a un repositorio público
-2. Ve a Settings → Pages → selecciona la rama `main`
-3. Tu sitio estará disponible en `https://tuusuario.github.io/repo`
-
-#### Opción 4: Cualquier servidor web
-
-1. Sube los archivos a tu hosting
-2. Asegúrate de que el servidor sirva archivos `.html`, `.css` y `.js`
-3. ¡No necesita PHP ni base de datos!
+**Reportes Bacanos** te permite diseñar un cartel visual hermoso, ordenado y profesional en menos de un minuto. No necesitas saber de diseño ni usar aplicaciones complicadas: la herramienta hace todo el trabajo por ti, adaptando los colores y el texto para que tu publicación llame la atención de inmediato y llegue a más personas.
 
 ---
 
-## 🔧 Versión WordPress (Plugin PHP)
+## 🚀 ¿Cómo se usa? ¡Es súper fácil!
 
-También existe una versión como **plugin de WordPress** que puedes insertar en cualquier sitio con el shortcode `[reportes_bacanos]`.
+Crear un reporte para tus redes sociales es un proceso de solo tres sencillos pasos:
 
-### 📌 Uso con el shortcode de WordPress
-
-Simplemente agrega este shortcode en cualquier página o entrada:
-
-```
-[reportes_bacanos]
-```
-
-### 🔌 Uso con plugins de snippets de código
-
-Si no puedes crear shortcodes directamente, puedes usar plugins populares de snippets:
-
-| Plugin                               | Cómo usarlo                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------- |
-| **WPCode** (gratuito)          | Crea un nuevo snippet → Tipo: shortcode → Pegar el código PHP → Asignar el shortcode |
-| **Code Snippets** (gratuito)   | Nuevo snippet → Tipo: shortcode → Pegar el código → Activar                          |
-| **Insert Headers and Footers** | Pegar el código PHP directamente en el contenido de la página                          |
-
-### 📄 Código PHP para insertar
-
-El archivo `reportes-bacanos.php` contiene toda la funcionalidad. Puedes:
-
-1. **Subirlo como plugin** → Añadir archivo → Subir plugin → Activar
-2. **Pegar el código** en un snippet de shortcode
-3. **Insertarlo directamente** en el contenido de una página usando un bloque de código PHP
+1. **Elige el motivo:** Selecciona qué tipo de publicación deseas hacer (si es una adopción, un rescate, una pérdida, una urgencia médica, etc.).
+2. **Completa los datos y sube tus fotos:** Escribe la información básica del animalito (nombre, ubicación, descripción) y sube hasta 3 fotos. Puedes arrastrarlas, moverlas o hacerles zoom directamente en la pantalla para que el peludito salga perfecto.
+3. **¡Descarga y comparte!:**
+   * Presiona el botón de **Descargar** para guardar la imagen del cartel en tu dispositivo.
+   * Presiona el botón de **Copiar texto** para obtener un mensaje listo con toda la información y los hashtags adecuados para pegar directamente en Facebook, Instagram, WhatsApp o Telegram.
 
 ---
 
-## 📱 ¿En qué funciona?
+## 📋 ¿Qué tipo de reportes puedes crear?
 
-- ✅ Computadoras de escritorio
-- ✅ Tablets
-- ✅ Teléfonos móviles
-- ✅ Navegadores modernos (Chrome, Firefox, Safari, Edge)
+Tenemos una opción para cada situación. Los reportes están organizados con colores y diseños especiales para que la comunidad identifique de inmediato de qué se trata:
+
+### 🏡 Encontrar un hogar y cuidados
+
+* **Adóptame:** Para dar a conocer a los animalitos que buscan una familia responsable.
+* **Hogar temporal:** Si necesitas un lugar transitorio donde puedan cuidar de un peludito mientras se recupera o encuentra su hogar definitivo.
+* **Busca Nodriza:** Ideal para cachorritos o gatitos bebés que necesitan una mamá de leche con urgencia.
+
+### 🚨 Casos de emergencia y rescate
+
+* **Perdido:** Diseñado para difundir de forma rápida las pérdidas y ayudar a que los consentidos vuelvan a casa.
+* **Accidentado / Atropello / Herido:** Para solicitar auxilio o atención veterinaria inmediata en casos de accidentes en la calle.
+* **Maltrato Animal / Mutilado / Abandonado:** Espacios para denunciar y visibilizar situaciones que atentan contra la vida de los más indefensos.
+
+### 🎉 Buenas noticias y actualizaciones
+
+* **¡Adoptado!:** Para celebrar con alegría que un peludito ya tiene un hogar y una familia feliz.
+* **Rescatado:** Para dar la bienvenida a una nueva vida a salvo.
+* **Evolución / Actualización:** Comparte con la comunidad cómo sigue un caso o publica noticias generales de tu labor.
+
+### 💊 Apoyo y logística
+
+* **Medicamento:** Para solicitar donaciones o compras de medicinas necesarias para tratamientos médicos.
+* **Busca Transporte:** Si necesitas ayuda para trasladar a un animalito hacia una clínica o un nuevo hogar.
+* **Recolección Económica:** Para organizar de manera transparente campañas de recaudación de fondos destinadas a casos de salud.
+* **Fallecido:** Un espacio de respeto para despedir y recordar con amor a los que ya partieron.
 
 ---
 
-## 🛠️ Características principales
+## 📱 Hecho para tu día a día
 
-- 📸 Sube hasta **3 fotos** con control de zoom y posición
-- 🗺️ **16 provincias** de Cuba con todos sus municipios
-- 🐕 **Razas predefinidas** para perros, gatos, aves y más
-- 📝 **Textos automáticos** personalizados para cada tipo de reporte
-- 📥 **Descarga la imagen** directamente en tu dispositivo
-- 📋 **Copia el texto** publicable con un solo clic
-- 🌙 **Modo oscuro** automático según tu sistema
-- 📱 **Diseño responsivo** para todos los tamaños de pantalla
+* **Llévalo en tu teléfono:** La página está optimizada para celulares. Si estás en la calle y ves un caso, puedes rellenar el formulario y generar el cartel en ese mismo instante.
+* **Sin instalaciones:** No tienes que descargar ninguna aplicación de tiendas externas ni registrar cuentas pesadas. Solo entra a la web y empieza a usarlo.
+* **Funciona en todos lados:** Es totalmente compatible con computadoras, tablets y cualquier celular moderno.
 
 ---
 
-## 🤝 ¿CómoContribuir?
+## 🤝 Ayúdanos a seguir ayudando
 
-Si quieres mejorar esta herramienta o reportar algún problema:
+Esta herramienta es completamente gratuita y no contiene publicidad. Su único fin es el bienestar de los animales.
 
-1. Abre un [issue en GitHub](https://github.com/tu-usuario/bac-tools/issues).
-2. Realiza una [donación](bacuba.org/donate).
-
----
-
-## 📄 Licencia
-
-Esta herramienta fue creada con ❤️ para la comunidad de bienestar animal. Úsala, compártela y ayúdanos a proteger a los más vulnerables.
+Si deseas apoyar el desarrollo, mantenimiento de este sitio y las misiones de rescate de animales en Cuba, puedes realizar una [donación directa a BACuba](https://bacuba.org/donate).
 
 ---
 
