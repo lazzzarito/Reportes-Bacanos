@@ -73,18 +73,18 @@ function reportes_bacanos() {
 
             <div class="wpm-field-row">
                 <div class="wpm-field wpm-field-half">
-                    <label><i class="fas fa-paw"></i> Nombre del animalito <span class="wpm-obligatorio">*</span></label>
+                    <label><i class="fas fa-paw"></i> Nombre del animalito <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                     <input type="text" id="wpm-nombre" class="wpm-input" placeholder="Ej: Max, Luna, etc.">
                 </div>
                 <div class="wpm-field wpm-field-half">
-                    <label><i class="fas fa-calendar"></i> Edad aproximada <span class="wpm-obligatorio">*</span></label>
+                    <label><i class="fas fa-calendar"></i> Edad aproximada <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                     <input type="text" id="wpm-edad" class="wpm-input" placeholder="Ej: 2 años, 3 meses">
                 </div>
             </div>
 
             <div class="wpm-field-row">
                 <div class="wpm-field wpm-field-half">
-                    <label><i class="fas fa-venus-mars"></i> Sexo <span class="wpm-obligatorio">*</span></label>
+                    <label><i class="fas fa-venus-mars"></i> Sexo <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                     <select id="wpm-sexo" class="wpm-select">
                         <option value="">No especifica</option>
                         <option value="Macho">Macho</option>
@@ -121,7 +121,7 @@ function reportes_bacanos() {
                     </div>
                 </div>
                 <div class="wpm-field wpm-field-half">
-                    <label><i class="fas fa-arrows-alt-v"></i> Tamaño <span class="wpm-obligatorio">*</span></label>
+                    <label><i class="fas fa-arrows-alt-v"></i> Tamaño <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                     <select id="wpm-tamano" class="wpm-select">
                         <option value="">No especifica</option>
                         <option value="Pequeño">Pequeño</option>
@@ -161,13 +161,13 @@ function reportes_bacanos() {
 
             <div class="wpm-field-row">
                 <div class="wpm-field wpm-field-half">
-                    <label><i class="fas fa-map-marker-alt"></i> Provincia <span class="wpm-obligatorio">*</span></label>
+                    <label><i class="fas fa-map-marker-alt"></i> Provincia <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                     <select id="wpm-provincia" class="wpm-select">
                         <option value="">Selecciona provincia</option>
                     </select>
                 </div>
                 <div class="wpm-field wpm-field-half">
-                    <label><i class="fas fa-map-pin"></i> Municipio <span class="wpm-obligatorio">*</span></label>
+                    <label><i class="fas fa-map-pin"></i> Municipio <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                     <select id="wpm-municipio" class="wpm-select">
                         <option value="">Selecciona municipio</option>
                     </select>
@@ -181,7 +181,7 @@ function reportes_bacanos() {
 
             <div class="wpm-field-row">
                 <div class="wpm-field wpm-field-half">
-                    <label><i class="fas fa-phone"></i> Teléfono de contacto <span class="wpm-obligatorio">*</span></label>
+                    <label><i class="fas fa-phone"></i> Teléfono de contacto <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                     <input type="tel" id="wpm-telefono" class="wpm-input" placeholder="Ej: +53 5X XXX XXXX" oninput="this.value=this.value.replace(/[^0-9+]/g,'')">
                 </div>
                 <div class="wpm-field wpm-field-half">
@@ -265,19 +265,24 @@ function reportes_bacanos() {
 
             <div class="wpm-texto-gen">
                 <label><i class="fas fa-align-left"></i> Texto para publicar</label>
-                <textarea id="wpm-texto-generado" class="wpm-textarea-gen" rows="8"></textarea>
+                <div class="wpm-texto-gen-wrapper">
+                    <textarea id="wpm-texto-generado" class="wpm-textarea-gen" rows="8" readonly></textarea>
+                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-texto" title="Copiar texto">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
             </div>
 
             <div class="wpm-acciones">
-                <button class="wpm-btn wpm-btn-descargar" id="wpm-btn-descargar">
-                    <i class="fas fa-download"></i> Descargar Plantilla
-                </button>
-                <button class="wpm-btn wpm-btn-copiar" id="wpm-btn-copiar">
-                    <i class="fas fa-copy"></i> Copiar Texto
-                </button>
-                <button class="wpm-btn wpm-btn-limpiar" id="wpm-btn-limpiar">
-                    <i class="fas fa-rotate-left"></i> Limpiar
-                </button>
+                <div class="wpm-btn-split">
+                    <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-btn-descargar">
+                        <i class="fas fa-download"></i> Descargar
+                    </button>
+                    <div class="wpm-btn-split-divider"></div>
+                    <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-btn-compartir">
+                        <i class="fas fa-share-alt"></i> Compartir
+                    </button>
+                </div>
             </div>
             <div class="wpm-info-legal">
                 <p><i class="fas fa-info-circle"></i><span> Personaliza los datos y descarga la plantilla para compartir en redes sociales. Al usar esta herramienta aceptas los <a href="#" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a> de BAC.</span></p>
@@ -285,6 +290,66 @@ function reportes_bacanos() {
         </div>
     </div>
 </div>
+<!-- Mis Reportes Modal -->
+<div class="wpm-reportes-overlay" id="wpm-reportes-overlay" style="display:none">
+    <div class="wpm-reportes-panel" id="wpm-reportes-panel">
+        <div class="wpm-reportes-header">
+            <h2><i class="fas fa-clipboard-list"></i> Mis Reportes</h2>
+            <button class="wpm-reportes-close" id="wpm-reportes-close" title="Cerrar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="wpm-reportes-grid" id="wpm-reportes-grid">
+            <div class="wpm-reportes-empty">
+                <i class="fas fa-inbox"></i>
+                <p>Aún no has creado ningún reporte.</p>
+                <p class="wpm-reportes-empty-sub">Los reportes que descargues o compartas se guardarán aquí.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mis Reportes Detail Modal -->
+<div class="wpm-reportes-detail-overlay" id="wpm-reportes-detail-overlay" style="display:none">
+    <div class="wpm-reportes-detail-panel" id="wpm-reportes-detail-panel">
+        <div class="wpm-reportes-detail-header">
+            <h2 id="wpm-reportes-detail-title">Reporte</h2>
+            <button class="wpm-reportes-close" id="wpm-reportes-detail-close" title="Cerrar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="wpm-reportes-detail-body">
+            <img id="wpm-reportes-detail-img" class="wpm-reportes-detail-img" alt="Reporte">
+            <div class="wpm-reportes-detail-acciones">
+                <div class="wpm-btn-split">
+                    <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-reportes-detail-descargar">
+                        <i class="fas fa-download"></i> Descargar
+                    </button>
+                    <div class="wpm-btn-split-divider"></div>
+                    <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-reportes-detail-compartir">
+                        <i class="fas fa-share-alt"></i> Compartir
+                    </button>
+                </div>
+            </div>
+            <div class="wpm-texto-gen-wrapper">
+                <textarea id="wpm-reportes-detail-texto" class="wpm-textarea-gen" rows="6" readonly></textarea>
+                <button class="wpm-btn-copy-text" id="wpm-btn-copiar-detail-texto" title="Copiar texto">
+                    <i class="fas fa-copy"></i> Copiar
+                </button>
+            </div>
+            <button class="wpm-reporte-detail-eliminar" id="wpm-reportes-detail-eliminar">
+                <i class="fas fa-trash-alt"></i> Eliminar reporte
+            </button>
+        </div>
+    </div>
+</div>
+
+<button id="wpm-btn-reportes" class="wpm-btn-camara-flotante" type="button"
+    aria-label="Ver mis reportes guardados" title="Mis Reportes">
+    <i class="fas fa-images" aria-hidden="true"></i>
+    <span class="wpm-btn-camara-texto">Mis Reportes</span>
+</button>
+
 <?php $icon_css = [
     'fa-align-left' => ['0 0 448 512', '<path d=\'M288 64c0 17.7-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l224 0c17.7 0 32 14.3 32 32zm0 256c0 17.7-14.3 32-32 32L32 352c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32zM0 192c0-17.7 14.3-32 32-32l384 0c17.7 '
         . '0 32 14.3 32 32s-14.3 32-32 32L32 224c-17.7 0-32-14.3-32-32zM448 448c0 17.7-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z\'/>'],
@@ -385,6 +450,12 @@ function reportes_bacanos() {
 ];
 ?>
 <style id="wpm-styles">
+:root {
+    --wpm-accent: #e67e22;
+}
+html {
+    overflow-y: auto;
+}
 .wpm-generator-wrapper *,
 .wpm-generator-wrapper *::before,
 .wpm-generator-wrapper *::after {
@@ -443,7 +514,7 @@ function reportes_bacanos() {
 }
 
 .wpm-generator-wrapper .wpm-titulo-form i {
-    color: var(--wpm-accent);
+    color: #e74c3c;
 }
 
 .wpm-generator-wrapper .wpm-titulo-preview {
@@ -459,7 +530,7 @@ function reportes_bacanos() {
 }
 
 .wpm-generator-wrapper .wpm-titulo-preview i {
-    color: var(--wpm-accent);
+    color: #e74c3c;
 }
 
 .wpm-generator-wrapper .wpm-info-legal {
@@ -564,6 +635,26 @@ function reportes_bacanos() {
     font-weight: 700;
 }
 
+.wpm-generator-wrapper .wpm-requerido-texto {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.wpm-generator-wrapper .wpm-field-error input,
+.wpm-generator-wrapper .wpm-field-error select,
+.wpm-generator-wrapper .wpm-field-error textarea {
+    border-color: #e74c3c !important;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2) !important;
+}
+
+.wpm-generator-wrapper .wpm-field-error .wpm-checkbox-group {
+    padding: 8px;
+    border: 2px solid #e74c3c;
+    border-radius: 8px;
+    background: rgba(231, 76, 60, 0.05);
+}
+
 .wpm-generator-wrapper .wpm-select,
 .wpm-generator-wrapper .wpm-input,
 .wpm-generator-wrapper .wpm-textarea {
@@ -618,7 +709,7 @@ function reportes_bacanos() {
 }
 
 .wpm-generator-wrapper .wpm-cuadro-foto:hover {
-    border-color: var(--wpm-accent);
+    border-color: #e74c3c;
     background: color-mix(in srgb, var(--wpm-accent) 10%, transparent);
 }
 
@@ -1016,7 +1107,7 @@ function reportes_bacanos() {
 }
 
 .wpm-generator-wrapper .wpm-texto-gen label i {
-    color: var(--wpm-accent);
+    color: #e74c3c;
     font-size: 14px;
 }
 
@@ -1037,6 +1128,38 @@ function reportes_bacanos() {
 .wpm-generator-wrapper .wpm-textarea-gen:focus {
     outline: none;
     border-color: var(--wpm-accent);
+}
+
+.wpm-generator-wrapper .wpm-texto-gen-wrapper {
+    position: relative;
+}
+
+.wpm-generator-wrapper .wpm-btn-copy-text {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(85,85,85,0.85);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+    z-index: 2;
+    line-height: 1;
+}
+.wpm-generator-wrapper .wpm-btn-copy-text:hover {
+    background: rgba(85,85,85,1);
+}
+.wpm-generator-wrapper .wpm-btn-copy-text.wpm-btn-copy-success {
+    background: rgba(39,174,96,0.9);
+    pointer-events: none;
 }
 
 .wpm-generator-wrapper .wpm-acciones {
@@ -1066,40 +1189,543 @@ function reportes_bacanos() {
     transition: all 0.2s;
 }
 
-.wpm-generator-wrapper .wpm-btn-descargar {
-    background: var(--wpm-accent);
+.wpm-generator-wrapper .wpm-btn-split {
+    display: flex;
+    flex: 1;
+    min-width: 140px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: default;
+}
+.wpm-generator-wrapper .wpm-btn-split-btn {
+    flex: 1;
+    border: none;
     color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 6px;
+    transition: background 0.2s;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    min-width: 0;
+}
+.wpm-generator-wrapper .wpm-btn-split-btn i {
+    color: #fff;
+    flex-shrink: 0;
+}
+.wpm-generator-wrapper .wpm-btn-split-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.2);
+    align-self: stretch;
+    flex-shrink: 0;
 }
 
-.wpm-generator-wrapper .wpm-btn-descargar:hover {
-    background: color-mix(in srgb, var(--wpm-accent) 80%, #000);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--wpm-accent) 30%, transparent);
-}
+.wpm-btn-split-descargar { background: var(--wpm-accent); }
+.wpm-btn-split-descargar:hover { background: color-mix(in srgb, var(--wpm-accent) 80%, #000); }
+.wpm-btn-split-compartir { background: #27ae60; }
+.wpm-btn-split-compartir:hover { background: color-mix(in srgb, #27ae60 80%, #000); }
 
-.wpm-generator-wrapper .wpm-btn-copiar {
+.wpm-generator-wrapper .wpm-btn-split-gris { background: #555; }
+.wpm-generator-wrapper .wpm-btn-split-gris .wpm-btn-split-btn:hover { background: rgba(0,0,0,0.15); }
+
+.wpm-generator-wrapper .wpm-btn-reportes {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
     background: #555;
     color: #fff;
+    transition: background 0.2s;
 }
-
-.wpm-generator-wrapper .wpm-btn-copiar:hover {
+.wpm-generator-wrapper .wpm-btn-reportes:hover {
     background: #444;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(85,85,85,0.3);
 }
-
-.wpm-generator-wrapper .wpm-btn-limpiar {
-    background: #95a5a6;
+.wpm-generator-wrapper .wpm-btn-reportes i {
     color: #fff;
 }
 
-.wpm-generator-wrapper .wpm-btn-limpiar:hover {
-    background: #7f8c8d;
-    transform: translateY(-1px);
+.wpm-generator-wrapper .wpm-acciones .wpm-btn i { color: #fff; }
+
+/* Mis Reportes Modal */
+.wpm-reportes-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
 }
 
-.wpm-generator-wrapper .wpm-acciones .wpm-btn i {
+.wpm-reportes-panel {
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    animation: wpm-slide-right 0.3s ease;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+}
+
+@keyframes wpm-slide-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes wpm-slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.wpm-reportes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+}
+.wpm-reportes-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.wpm-reportes-header h2 i {
+    color: #e74c3c;
+}
+
+.wpm-reportes-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f0f0f0;
+    color: #666;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+.wpm-reportes-close:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.wpm-reportes-grid {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-content: start;
+}
+
+.wpm-reportes-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+    min-height: 200px;
+}
+.wpm-reportes-empty i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: #ddd;
+}
+.wpm-reportes-empty p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+.wpm-reportes-empty-sub {
+    font-size: 12px !important;
+    color: #bbb;
+}
+
+.wpm-reporte-card {
+    background: #f8f8f8;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s;
+    cursor: pointer;
+}
+.wpm-reporte-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+.wpm-reporte-card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    background: #eee;
+}
+.wpm-reporte-card-body {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.wpm-reporte-card-info {
+    flex: 1;
+    min-width: 0;
+}
+.wpm-reporte-card-nombre {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wpm-reporte-card-tipo {
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+}
+.wpm-reporte-card-ver {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #ccc;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.2s;
+}
+.wpm-reporte-card-ver:hover {
+    color: #e74c3c;
+}
+
+/* Detail Modal - right panel (matches Mis Reportes modal) */
+.wpm-reportes-detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+}
+
+.wpm-reportes-detail-panel {
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    animation: wpm-slide-right 0.3s ease;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+}
+
+.wpm-reportes-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+}
+.wpm-reportes-detail-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.wpm-reportes-detail-header h2 i {
+    color: var(--wpm-accent);
+}
+
+.wpm-reportes-detail-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+.wpm-reportes-detail-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    background: #eee;
+}
+.wpm-reportes-detail-acciones {
+    margin-bottom: 16px;
+}
+
+.wpm-reportes-detail-body .wpm-btn-split {
+    display: flex;
+    flex: 1;
+    min-width: 140px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: default;
+}
+.wpm-reportes-detail-body .wpm-btn-split-btn {
+    flex: 1;
+    border: none;
     color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 6px;
+    transition: background 0.2s;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    min-width: 0;
+}
+.wpm-reportes-detail-body .wpm-btn-split-btn i {
+    color: #fff;
+    flex-shrink: 0;
+}
+.wpm-reportes-detail-body .wpm-btn-split-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.2);
+    align-self: stretch;
+    flex-shrink: 0;
+}
+.wpm-reportes-detail-body .wpm-btn-split-descargar { background: var(--wpm-accent); }
+.wpm-reportes-detail-body .wpm-btn-split-descargar:hover { background: color-mix(in srgb, var(--wpm-accent) 80%, #000); }
+.wpm-reportes-detail-body .wpm-btn-split-compartir { background: #27ae60; }
+.wpm-reportes-detail-body .wpm-btn-split-compartir:hover { background: color-mix(in srgb, #27ae60 80%, #000); }
+
+.wpm-reportes-detail-body .wpm-textarea-gen {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    background: #fff;
+    color: #333;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+.wpm-reportes-detail-body .wpm-textarea-gen:focus {
+    outline: none;
+    border-color: var(--wpm-accent);
+}
+.wpm-reportes-detail-body .wpm-texto-gen-wrapper {
+    position: relative;
+}
+.wpm-reportes-detail-body .wpm-btn-copy-text {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(85,85,85,0.85);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+    z-index: 2;
+    line-height: 1;
+}
+.wpm-reportes-detail-body .wpm-btn-copy-text:hover {
+    background: rgba(85,85,85,1);
+}
+.wpm-reportes-detail-body .wpm-btn-copy-text.wpm-btn-copy-success {
+    background: rgba(39,174,96,0.9);
+    pointer-events: none;
+}
+.wpm-reporte-detail-eliminar {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e74c3c;
+    border-radius: 10px;
+    background: transparent;
+    color: #e74c3c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    margin-top: 16px;
+}
+.wpm-reporte-detail-eliminar:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+.wpm-reportes-grid,
+.wpm-reportes-detail-body,
+html {
+    scrollbar-width: none;
+}
+.wpm-reportes-grid::-webkit-scrollbar,
+.wpm-reportes-detail-body::-webkit-scrollbar,
+html::-webkit-scrollbar {
+    display: none;
+}
+
+.wpm-textarea-gen,
+.wpm-reportes-detail-body .wpm-textarea-gen {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,0,0,0.2) transparent;
+}
+.wpm-textarea-gen::-webkit-scrollbar,
+.wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar {
+    width: 4px;
+}
+.wpm-textarea-gen::-webkit-scrollbar-thumb,
+.wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 2px;
+}
+.wpm-textarea-gen::-webkit-scrollbar-track,
+.wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.wpm-btn-camara-flotante {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 52px;
+    height: 52px;
+    padding: 0 14px;
+    border-radius: 26px;
+    border: none;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 9999;
+    transition: background 0.2s, transform 0.15s, width 0.35s ease, padding 0.35s ease;
+    white-space: nowrap;
+    visibility: hidden;
+}
+.wpm-btn-camara-flotante.wpm-btn-camara-visible {
+    visibility: visible !important;
+}
+.wpm-btn-camara-flotante:hover {
+    background: #c0392b;
+}
+.wpm-btn-camara-flotante:active {
+    transform: scale(0.95) !important;
+}
+.wpm-btn-camara-flotante.wpm-btn-camara-expandido {
+    width: auto;
+    padding: 0 16px 0 14px;
+}
+.wpm-btn-camara-flotante.wpm-btn-camara-expandido .wpm-btn-camara-texto {
+    max-width: 180px;
+    opacity: 1;
+    margin-left: 8px;
+}
+.wpm-btn-camara-texto {
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    transition: max-width 0.35s ease, opacity 0.3s ease, margin 0.3s ease;
+    margin-left: 0;
+}
+.wpm-btn-camara-flotante.wpm-btn-camara-float-anim {
+    animation: wpm-camara-float 3s ease-in-out 1;
+}
+.wpm-btn-camara-flotante.wpm-btn-deshabilitado {
+    opacity: 0.4;
+    pointer-events: none;
+}
+@keyframes wpm-camara-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@media (max-width: 768px) {
+    .wpm-reportes-overlay {
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .wpm-reportes-detail-overlay {
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .wpm-reportes-panel {
+        width: 100%;
+        max-height: 95dvh;
+        border-radius: 20px 20px 0 0;
+        animation: wpm-slide-up 0.3s ease;
+    }
+    .wpm-reportes-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 16px;
+    }
+    .wpm-reportes-detail-panel {
+        width: 100%;
+        max-width: 100%;
+        max-height: 95dvh;
+        border-radius: 20px 20px 0 0;
+        animation: wpm-slide-up 0.3s ease;
+    }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1126,7 +1752,10 @@ function reportes_bacanos() {
     }
 
     .wpm-generator-wrapper .wpm-titulo-preview i {
-        color: var(--wpm-accent);
+        color: #e74c3c;
+    }
+    .wpm-generator-wrapper .wpm-titulo-preview i::before {
+        filter: none !important;
     }
 
     .wpm-generator-wrapper .wpm-titulo-form,
@@ -1173,7 +1802,7 @@ function reportes_bacanos() {
 
     .wpm-generator-wrapper .wpm-cuadro-foto:hover {
         background: #2a1f0e;
-        border-color: var(--wpm-accent);
+        border-color: #e74c3c;
     }
 
     .wpm-generator-wrapper .wpm-cuadro-foto i {
@@ -1225,11 +1854,81 @@ function reportes_bacanos() {
     }
 
     .wpm-generator-wrapper .wpm-titulo-form i {
-        color: #000;
+        color: #e74c3c;
+    }
+    .wpm-generator-wrapper .wpm-titulo-form i::before,
+    .wpm-generator-wrapper .wpm-titulo-preview i::before {
+        filter: none !important;
     }
 
     .wpm-generator-wrapper .wpm-texto-gen label i {
-        color: #000;
+        color: #e74c3c;
+    }
+    .wpm-generator-wrapper .wpm-texto-gen label i::before {
+        filter: none !important;
+    }
+
+    .wpm-reportes-panel,
+    .wpm-reportes-detail-panel {
+        background: #1a1a1a;
+    }
+    .wpm-reportes-header,
+    .wpm-reportes-detail-header {
+        border-bottom-color: #333;
+    }
+    .wpm-reportes-header h2,
+    .wpm-reportes-detail-header h2 {
+        color: #e0e0e0;
+    }
+    .wpm-reportes-close {
+        background: #333;
+        color: #999;
+    }
+    .wpm-reportes-close:hover {
+        background: #444;
+        color: #fff;
+    }
+    .wpm-reporte-card {
+        background: #242424;
+    }
+    .wpm-reporte-card-nombre {
+        color: #e0e0e0;
+    }
+    .wpm-reporte-card-tipo {
+        color: #666;
+    }
+    .wpm-reporte-card-img {
+        background: #1e1e1e;
+    }
+    .wpm-reportes-detail-body .wpm-textarea-gen {
+        border-color: #333;
+        background: #242424;
+        color: #ddd;
+    }
+    .wpm-reportes-detail-body .wpm-btn-copy-text {
+        background: rgba(200,200,200,0.15);
+    }
+    .wpm-reportes-detail-body .wpm-btn-copy-text:hover {
+        background: rgba(200,200,200,0.25);
+    }
+    .wpm-reportes-detail-body .wpm-btn-copy-text.wpm-btn-copy-success {
+        background: rgba(39,174,96,0.9);
+    }
+    .wpm-reporte-detail-eliminar {
+        border-color: #e74c3c;
+        color: #e74c3c;
+    }
+    .wpm-reporte-detail-eliminar:hover {
+        background: #e74c3c;
+        color: #fff;
+    }
+    .wpm-textarea-gen,
+    .wpm-reportes-detail-body .wpm-textarea-gen {
+        scrollbar-color: rgba(255,255,255,0.15) transparent;
+    }
+    .wpm-textarea-gen::-webkit-scrollbar-thumb,
+    .wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.15);
     }
 }
 
@@ -1608,8 +2307,23 @@ function reportes_bacanos() {
         cartelFechaHeader: document.getElementById('wpm-plantilla-fecha-header'),
         textoGenerado: document.getElementById('wpm-texto-generado'),
         btnDescargar: document.getElementById('wpm-btn-descargar'),
-        btnCopiar: document.getElementById('wpm-btn-copiar'),
-        btnLimpiar: document.getElementById('wpm-btn-limpiar'),
+        btnCompartir: document.getElementById('wpm-btn-compartir'),
+        btnCopiarTexto: document.getElementById('wpm-btn-copiar-texto'),
+        btnReportes: document.getElementById('wpm-btn-reportes'),
+        reportesOverlay: document.getElementById('wpm-reportes-overlay'),
+        reportesPanel: document.getElementById('wpm-reportes-panel'),
+        reportesGrid: document.getElementById('wpm-reportes-grid'),
+        reportesClose: document.getElementById('wpm-reportes-close'),
+        detailOverlay: document.getElementById('wpm-reportes-detail-overlay'),
+        detailPanel: document.getElementById('wpm-reportes-detail-panel'),
+        detailTitle: document.getElementById('wpm-reportes-detail-title'),
+        detailImg: document.getElementById('wpm-reportes-detail-img'),
+        detailTexto: document.getElementById('wpm-reportes-detail-texto'),
+        detailDescargar: document.getElementById('wpm-reportes-detail-descargar'),
+        detailCompartir: document.getElementById('wpm-reportes-detail-compartir'),
+        detailClose: document.getElementById('wpm-reportes-detail-close'),
+        detailEliminar: document.getElementById('wpm-reportes-detail-eliminar'),
+        btnCopiarDetailTexto: document.getElementById('wpm-btn-copiar-detail-texto'),
         cartel: document.getElementById('wpm-plantilla'),
     };
 
@@ -1680,6 +2394,10 @@ function reportes_bacanos() {
         if (wrapper) {
             wrapper.style.setProperty('--wpm-accent', color);
             wrapper.style.setProperty('--wpm-accent-light', lightenColor(color, 0.6));
+        }
+        var detailOv = document.querySelector('.wpm-reportes-detail-overlay');
+        if (detailOv) {
+            detailOv.style.setProperty('--wpm-accent', color);
         }
 
         ajustarFontSizeTitulo();
@@ -2571,12 +3289,43 @@ function reportes_bacanos() {
         });
     }
 
-    el.btnDescargar.addEventListener('click', function() {
-        var btn = el.btnDescargar;
+    function limpiarErrores() {
+        var fields = document.querySelectorAll('.wpm-field-error');
+        for (var i = 0; i < fields.length; i++) {
+            fields[i].classList.remove('wpm-field-error');
+        }
+    }
+
+    function resaltarErrores() {
+        limpiarErrores();
+        var required = [
+            { el: el.nombre, parent: el.nombre ? el.nombre.closest('.wpm-field') || el.nombre.parentElement : null },
+            { el: el.edad, parent: el.edad ? el.edad.closest('.wpm-field') || el.edad.parentElement : null },
+            { el: el.telefono, parent: el.telefono ? el.telefono.closest('.wpm-field') || el.telefono.parentElement : null },
+            { el: el.tamano, parent: el.tamano ? el.tamano.closest('.wpm-field') || el.tamano.parentElement : null },
+            { el: el.sexo, parent: el.sexo ? el.sexo.closest('.wpm-field') || el.sexo.parentElement : null },
+            { el: el.provincia, parent: el.provincia ? el.provincia.closest('.wpm-field') || el.provincia.parentElement : null },
+            { el: el.municipio, parent: el.municipio ? el.municipio.closest('.wpm-field') || el.municipio.parentElement : null },
+        ];
+        for (var i = 0; i < required.length; i++) {
+            var r = required[i];
+            var val = r.el ? (r.el.value || '').trim() : '';
+            if (!val && r.parent) {
+                r.parent.classList.add('wpm-field-error');
+            }
+        }
+    }
+
+    function procesarImagen(btn, opciones) {
         var origHtml = btn.innerHTML;
 
+        limpiarErrores();
+
         if (fotos.length === 0) {
-            mostrarEnBoton(btn, 'Agrega al menos 1 foto', 'error', 2500, restaurarBtn);
+            mostrarEnBoton(btn, 'Agrega al menos 1 foto', 'error', 2500, function() {
+                btn.innerHTML = origHtml;
+                btn.disabled = false;
+            });
             return;
         }
 
@@ -2590,11 +3339,15 @@ function reportes_bacanos() {
         if (!el.municipio.value) camposFaltantes.push('Municipio');
 
         if (camposFaltantes.length > 0) {
-            mostrarEnBoton(btn, 'Campos requeridos: ' + camposFaltantes.join(', '), 'error', 3000, restaurarBtn);
+            resaltarErrores();
+            mostrarEnBoton(btn, 'Faltan campos obligatorios', 'error', 3000, function() {
+                btn.innerHTML = origHtml;
+                btn.disabled = false;
+            });
             return;
         }
 
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Descargando...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + opciones.loadingText;
         btn.disabled = true;
 
         var d = obtenerDatosForm();
@@ -2605,16 +3358,6 @@ function reportes_bacanos() {
         function restaurarBtn() {
             btn.innerHTML = origHtml;
             btn.disabled = false;
-        }
-
-        function descargarUrl(dataUrl) {
-            var link = document.createElement('a');
-            link.download = nombreArchivo;
-            link.href = dataUrl;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            mostrarEnBoton(btn, '\u2713 Descargado', 'success', 2500, restaurarBtn);
         }
 
         function limpiarTodoDescarga() {
@@ -2628,12 +3371,21 @@ function reportes_bacanos() {
         for (var i = 0; i < imgs.length; i++) {
             if (!imgs[i].complete || imgs[i].naturalWidth === 0) {
                 pendientes++;
-                imgs[i].onload = function() {
-                    pendientes--;
-                };
-                imgs[i].onerror = function() {
-                    pendientes--;
-                };
+                imgs[i].onload = function() { pendientes--; };
+                imgs[i].onerror = function() { pendientes--; };
+            }
+        }
+
+        var bgImgs = plantillaNode.querySelectorAll('.wpm-foto-bg');
+        for (var i = 0; i < bgImgs.length; i++) {
+            var bgUrl = window.getComputedStyle(bgImgs[i]).backgroundImage;
+            var match = bgUrl.match(/url\(["']?([^"']+)["']?\)/);
+            if (match) {
+                pendientes++;
+                var img = new Image();
+                img.onload = function() { pendientes--; };
+                img.onerror = function() { pendientes--; };
+                img.src = match[1];
             }
         }
 
@@ -2643,9 +3395,11 @@ function reportes_bacanos() {
                 return;
             }
             descargarComoCanvas()
-                .then(descargarUrl)
+                .then(function(dataUrl) {
+                    opciones.callback(dataUrl, nombreArchivo, restaurarBtn);
+                })
                 .catch(function(err) {
-                    console.error('Error en descarga:', err);
+                    console.error('Error:', err);
                     mostrarEnBoton(btn, '\u2717 Error al generar la imagen', 'error', 3000, restaurarBtn);
                 })
                 .finally(function() {
@@ -2654,36 +3408,281 @@ function reportes_bacanos() {
         }
 
         setTimeout(procederDescarga, 200);
+    }
+
+    el.btnDescargar.addEventListener('click', function() {
+        procesarImagen(el.btnDescargar, {
+            loadingText: 'Descargando...',
+            callback: function(dataUrl, nombreArchivo, restaurarBtn) {
+                var link = document.createElement('a');
+                link.download = nombreArchivo;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                guardarReporte(dataUrl, nombreArchivo);
+                limpiarTodo();
+                mostrarEnBoton(el.btnDescargar, '\u2713 Descargado', 'success', 2500, restaurarBtn);
+            }
+        });
     });
 
-    el.btnCopiar.addEventListener('click', function() {
+    el.btnCompartir.addEventListener('click', function() {
+        procesarImagen(el.btnCompartir, {
+            loadingText: 'Compartiendo...',
+            callback: function(dataUrl, nombreArchivo, restaurarBtn) {
+                compartirOAbrir(dataUrl, nombreArchivo, function(exito) {
+                    if (exito) {
+                        guardarReporte(dataUrl, nombreArchivo);
+                        limpiarTodo();
+                        mostrarEnBoton(el.btnCompartir, '\u2713 Compartido', 'success', 2500, restaurarBtn);
+                    } else {
+                        restaurarBtn();
+                    }
+                });
+            }
+        });
+    });
+
+    function compartirOAbrir(dataUrl, nombreArchivo, cb) {
+        fetch(dataUrl)
+            .then(function(res) { return res.blob(); })
+            .then(function(blob) {
+                var file = new File([blob], nombreArchivo, { type: 'image/png' });
+                if (navigator.share) {
+                    navigator.share({
+                        files: [file],
+                        title: 'Reporte BAC',
+                    }).then(function() { cb(true); })
+                    .catch(function(err) {
+                        if (err.name === 'AbortError') { cb(false); return; }
+                        var link = document.createElement('a');
+                        link.download = nombreArchivo;
+                        link.href = dataUrl;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        cb(true);
+                    });
+                } else {
+                    var link = document.createElement('a');
+                    link.download = nombreArchivo;
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    cb(true);
+                }
+            })
+            .catch(function() { cb(false); });
+    }
+
+    el.btnCopiarTexto.addEventListener('click', function() {
         var texto = el.textoGenerado.value;
-        if (!texto.trim()) {
-            alert('No hay texto para copiar. Completa los datos del formulario primero.');
-            return;
-        }
+        if (!texto.trim()) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(texto).then(function() {
-                var originalText = el.btnCopiar.innerHTML;
-                el.btnCopiar.innerHTML = '<i class="fas fa-check"></i> Copiado';
+                var btn = el.btnCopiarTexto;
+                var orig = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
+                btn.classList.add('wpm-btn-copy-success');
                 setTimeout(function() {
-                    el.btnCopiar.innerHTML = originalText;
+                    btn.innerHTML = orig;
+                    btn.classList.remove('wpm-btn-copy-success');
                 }, 2000);
-            }).catch(function() {
-                alert('No se pudo copiar el texto. Selecciona manualmente.');
-            });
-        } else {
-            alert('Tu navegador no soporta copiado autom\u00e1tico. Seleccion\u00e1 el texto manualmente.');
+            }).catch(function() {});
         }
     });
 
-    el.btnLimpiar.addEventListener('click', function() {
-        var btn = el.btnLimpiar;
-        mostrarEnBoton(btn, '\u2713 Limpiado', 'success', 1500, function() {
-            btn.innerHTML = '<i class="fas fa-rotate-left"></i> ' + (btn.getAttribute('data-orig-text') || 'Limpiar');
-            btn.disabled = false;
-        });
-        limpiarTodo();
+    /* Mis Reportes */
+    var REPORTES_KEY = 'wpm_reportes_bac';
+
+    function obtenerReportes() {
+        try {
+            return JSON.parse(localStorage.getItem(REPORTES_KEY)) || [];
+        } catch(e) { return []; }
+    }
+
+    function guardarReporte(dataUrl, nombreArchivo) {
+        var d = obtenerDatosForm();
+        var reportes = obtenerReportes();
+        var reporte = {
+            id: Date.now(),
+            nombre: d.nombre || d.estadoLabel,
+            estadoKey: d.estadoKey,
+            estadoLabel: d.estadoLabel,
+            dataUrl: dataUrl,
+            texto: el.textoGenerado.value,
+            fecha: new Date().toISOString(),
+            nombreArchivo: nombreArchivo,
+        };
+        reportes.unshift(reporte);
+        if (reportes.length > 50) reportes = reportes.slice(0, 50);
+        try {
+            localStorage.setItem(REPORTES_KEY, JSON.stringify(reportes));
+        } catch(e) {
+            while (reportes.length > 0) {
+                reportes.pop();
+                try {
+                    localStorage.setItem(REPORTES_KEY, JSON.stringify(reportes));
+                    break;
+                } catch(e2) {}
+            }
+        }
+    }
+
+    function eliminarReporte(id) {
+        var reportes = obtenerReportes();
+        reportes = reportes.filter(function(r) { return r.id !== id; });
+        localStorage.setItem(REPORTES_KEY, JSON.stringify(reportes));
+        renderReportes();
+    }
+
+    function renderReportes() {
+        var reportes = obtenerReportes();
+        var grid = el.reportesGrid;
+        if (reportes.length === 0) {
+            grid.innerHTML =
+                '<div class="wpm-reportes-empty">' +
+                    '<i class="fas fa-inbox"></i>' +
+                    '<p>A\u00fan no has creado ning\u00fan reporte.</p>' +
+                    '<p class="wpm-reportes-empty-sub">Los reportes que descargues o compartas se guardar\u00e1n aqu\u00ed.</p>' +
+                '</div>';
+            return;
+        }
+        var html = '';
+        for (var i = 0; i < reportes.length; i++) {
+            var r = reportes[i];
+            html +=
+                '<div class="wpm-reporte-card" data-id="' + r.id + '">' +
+                    '<img class="wpm-reporte-card-img" src="' + r.dataUrl + '" alt="' + r.nombre + '" loading="lazy">' +
+                    '<div class="wpm-reporte-card-body">' +
+                        '<div class="wpm-reporte-card-info">' +
+                            '<div class="wpm-reporte-card-nombre">' + r.nombre + '</div>' +
+                            '<div class="wpm-reporte-card-tipo">' + r.estadoLabel + ' \u2022 ' + new Date(r.fecha).toLocaleDateString() + '</div>' +
+                        '</div>' +
+                        '<button class="wpm-reporte-card-ver" data-id="' + r.id + '" title="Ver reporte"><i class="fas fa-eye"></i></button>' +
+                    '</div>' +
+                '</div>';
+        }
+        grid.innerHTML = html;
+
+        var cards = grid.querySelectorAll('.wpm-reporte-card');
+        for (var i = 0; i < cards.length; i++) {
+            cards[i].addEventListener('click', function() {
+                var id = parseInt(this.getAttribute('data-id'));
+                verReporte(id);
+            });
+        }
+
+        var verBtns = grid.querySelectorAll('.wpm-reporte-card-ver');
+        for (var i = 0; i < verBtns.length; i++) {
+            verBtns[i].addEventListener('click', function(e) {
+                e.stopPropagation();
+                var id = parseInt(this.getAttribute('data-id'));
+                verReporte(id);
+            });
+        }
+    }
+
+    var reporteActual = null;
+
+    function verReporte(id) {
+        var reportes = obtenerReportes();
+        var r = null;
+        for (var i = 0; i < reportes.length; i++) {
+            if (reportes[i].id === id) { r = reportes[i]; break; }
+        }
+        if (!r) return;
+        reporteActual = r;
+        el.detailTitle.textContent = r.nombre;
+        el.detailImg.src = r.dataUrl;
+        el.detailTexto.value = r.texto;
+        el.detailOverlay.style.display = 'flex';
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+    }
+
+    el.detailDescargar.addEventListener('click', function() {
+        if (!reporteActual) return;
+        var link = document.createElement('a');
+        link.download = reporteActual.nombreArchivo;
+        link.href = reporteActual.dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+
+    el.detailCompartir.addEventListener('click', function() {
+        if (!reporteActual) return;
+        compartirOAbrir(reporteActual.dataUrl, reporteActual.nombreArchivo, function() {});
+    });
+
+    el.detailEliminar.addEventListener('click', function() {
+        if (!reporteActual) return;
+        if (!confirm('\u00bfEst\u00e1s seguro de eliminar este reporte?')) return;
+        eliminarReporte(reporteActual.id);
+        cerrarDetail();
+    });
+
+    el.btnCopiarDetailTexto.addEventListener('click', function() {
+        var texto = el.detailTexto.value;
+        if (!texto.trim()) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto).then(function() {
+                var btn = el.btnCopiarDetailTexto;
+                var orig = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
+                btn.classList.add('wpm-btn-copy-success');
+                setTimeout(function() {
+                    btn.innerHTML = orig;
+                    btn.classList.remove('wpm-btn-copy-success');
+                }, 2000);
+            }).catch(function() {});
+        }
+    });
+
+    el.btnReportes.addEventListener('click', function() {
+        renderReportes();
+        el.reportesOverlay.style.display = 'flex';
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+    });
+
+    function cerrarReportes() {
+        el.reportesOverlay.style.display = 'none';
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+    }
+
+    el.reportesClose.addEventListener('click', cerrarReportes);
+    el.reportesOverlay.addEventListener('click', function(e) {
+        if (e.target === el.reportesOverlay) cerrarReportes();
+    });
+
+    function cerrarDetail() {
+        el.detailOverlay.style.display = 'none';
+        if (el.reportesOverlay.style.display === 'none' || el.reportesOverlay.style.display === '') {
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+        }
+    }
+
+    el.detailClose.addEventListener('click', cerrarDetail);
+    el.detailOverlay.addEventListener('click', function(e) {
+        if (e.target === el.detailOverlay) cerrarDetail();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            if (el.detailOverlay.style.display !== 'none' && el.detailOverlay.style.display !== '') cerrarDetail();
+            else if (el.reportesOverlay.style.display !== 'none' && el.reportesOverlay.style.display !== '') cerrarReportes();
+        }
+    });
+
+    document.addEventListener('input', function(e) {
+        var field = e.target.closest('.wpm-field-error');
+        if (field) field.classList.remove('wpm-field-error');
     });
 
     actualizarProvincias();
@@ -2705,6 +3704,26 @@ function reportes_bacanos() {
         actualizarEscala();
     });
 })();
+
+window.addEventListener('load', function () {
+    var btnReportes = document.getElementById('wpm-btn-reportes');
+    if (btnReportes) {
+        var inicialActiva = true;
+        setTimeout(function () {
+            btnReportes.classList.add('wpm-btn-camara-visible', 'wpm-btn-camara-float-anim', 'wpm-btn-camara-expandido');
+        }, 1100);
+        setTimeout(function () {
+            btnReportes.classList.remove('wpm-btn-camara-expandido');
+            inicialActiva = false;
+        }, 5000);
+        btnReportes.addEventListener('mouseenter', function () {
+            if (!inicialActiva) btnReportes.classList.add('wpm-btn-camara-expandido');
+        });
+        btnReportes.addEventListener('mouseleave', function () {
+            if (!inicialActiva) btnReportes.classList.remove('wpm-btn-camara-expandido');
+        });
+    }
+});
 </script>
 
     <?php

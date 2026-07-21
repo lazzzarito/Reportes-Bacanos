@@ -94,7 +94,10 @@
     <header class="bac-header">
         <div class="bac-header-inner">
             <div class="bac-header-left">
-                <img src="img/icon.webp" alt="BAC" class="bac-header-logo">
+                <a href="#" class="bac-header-logo-link"
+                    onclick="var s=document.documentElement;var start=s.scrollTop;var t=Date.now();var d=200;(function f(){var p=Math.min((Date.now()-t)/d,1);s.scrollTop=start*(1-p);if(p<1)requestAnimationFrame(f)})();return false;">
+                    <img src="img/icon.webp" alt="BAC" class="bac-header-logo">
+                </a>
             </div>
             <nav class="bac-header-right">
                 <a href="https://instagram.com/bac_org" target="_blank" rel="noopener noreferrer"
@@ -177,19 +180,19 @@
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-paw"></i> Nombre del animalito <span
-                                class="wpm-obligatorio">*</span></label>
+                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                         <input type="text" id="wpm-nombre" class="wpm-input" placeholder="Ej: Max, Luna, etc.">
                     </div>
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-calendar"></i> Edad aproximada <span
-                                class="wpm-obligatorio">*</span></label>
+                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                         <input type="text" id="wpm-edad" class="wpm-input" placeholder="Ej: 2 años, 3 meses">
                     </div>
                 </div>
 
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
-                        <label><i class="fas fa-venus-mars"></i> Sexo <span class="wpm-obligatorio">*</span></label>
+                        <label><i class="fas fa-venus-mars"></i> Sexo <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                         <select id="wpm-sexo" class="wpm-select">
                             <option value="">No especifica</option>
                             <option value="Macho">Macho</option>
@@ -227,7 +230,7 @@
                         </div>
                     </div>
                     <div class="wpm-field wpm-field-half">
-                        <label><i class="fas fa-arrows-alt-v"></i> Tamaño <span class="wpm-obligatorio">*</span></label>
+                        <label><i class="fas fa-arrows-alt-v"></i> Tamaño <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                         <select id="wpm-tamano" class="wpm-select">
                             <option value="">No especifica</option>
                             <option value="Pequeño">Pequeño</option>
@@ -273,13 +276,13 @@
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-map-marker-alt"></i> Provincia <span
-                                class="wpm-obligatorio">*</span></label>
+                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                         <select id="wpm-provincia" class="wpm-select">
                             <option value="">Selecciona provincia</option>
                         </select>
                     </div>
                     <div class="wpm-field wpm-field-half">
-                        <label><i class="fas fa-map-pin"></i> Municipio <span class="wpm-obligatorio">*</span></label>
+                        <label><i class="fas fa-map-pin"></i> Municipio <span class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                         <select id="wpm-municipio" class="wpm-select">
                             <option value="">Selecciona municipio</option>
                         </select>
@@ -296,7 +299,7 @@
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-phone"></i> Teléfono de contacto <span
-                                class="wpm-obligatorio">*</span></label>
+                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
                         <input type="tel" id="wpm-telefono" class="wpm-input" placeholder="Ej: +53 5X XXX XXXX">
                     </div>
                     <div class="wpm-field wpm-field-half">
@@ -313,6 +316,8 @@
                         <div class="wpm-cuadro-foto" data-idx="1"><i class="fas fa-plus"></i></div>
                         <div class="wpm-cuadro-foto" data-idx="2"><i class="fas fa-plus"></i></div>
                         <input type="file" id="wpm-fotos" accept="image/*" multiple>
+                        <input type="file" id="wpm-fotos-camara" accept="image/*" capture="environment"
+                            style="display:none">
                     </div>
                 </div>
             </div>
@@ -382,19 +387,24 @@
 
                 <div class="wpm-texto-gen">
                     <label><i class="fas fa-align-left"></i> Texto para publicar</label>
-                    <textarea id="wpm-texto-generado" class="wpm-textarea-gen" rows="8"></textarea>
+                    <div class="wpm-texto-gen-wrapper">
+                        <textarea id="wpm-texto-generado" class="wpm-textarea-gen" rows="8" readonly></textarea>
+                        <button class="wpm-btn-copy-text" id="wpm-btn-copiar-texto" title="Copiar texto">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
                 </div>
 
                 <div class="wpm-acciones">
-                    <button class="wpm-btn wpm-btn-descargar" id="wpm-btn-descargar">
-                        <i class="fas fa-download"></i> Descargar Plantilla
-                    </button>
-                    <button class="wpm-btn wpm-btn-copiar" id="wpm-btn-copiar">
-                        <i class="fas fa-copy"></i> Copiar Texto
-                    </button>
-                    <button class="wpm-btn wpm-btn-limpiar" id="wpm-btn-limpiar">
-                        <i class="fas fa-rotate-left"></i> Limpiar
-                    </button>
+                    <div class="wpm-btn-split">
+                        <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-btn-descargar">
+                            <i class="fas fa-download"></i> Descargar
+                        </button>
+                        <div class="wpm-btn-split-divider"></div>
+                        <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-btn-compartir">
+                            <i class="fas fa-share-alt"></i> Compartir
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -407,14 +417,91 @@
                     class="bac-footer-credit">1azarito</a></span>
         </div>
     </footer>
+    <!-- Mis Reportes Modal -->
+    <div class="wpm-reportes-overlay" id="wpm-reportes-overlay" style="display:none">
+        <div class="wpm-reportes-panel" id="wpm-reportes-panel">
+            <div class="wpm-reportes-header">
+                <h2><i class="fas fa-clipboard-list"></i> Mis Reportes</h2>
+                <button class="wpm-reportes-close" id="wpm-reportes-close" title="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wpm-reportes-grid" id="wpm-reportes-grid">
+                <div class="wpm-reportes-empty">
+                    <i class="fas fa-inbox"></i>
+                    <p>Aún no has creado ningún reporte.</p>
+                    <p class="wpm-reportes-empty-sub">Los reportes que descargues o compartas se guardarán aquí.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mis Reportes Detail Modal -->
+    <div class="wpm-reportes-detail-overlay" id="wpm-reportes-detail-overlay" style="display:none">
+        <div class="wpm-reportes-detail-panel" id="wpm-reportes-detail-panel">
+            <div class="wpm-reportes-detail-header">
+                <h2 id="wpm-reportes-detail-title">Reporte</h2>
+                <button class="wpm-reportes-close" id="wpm-reportes-detail-close" title="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wpm-reportes-detail-body">
+                <img id="wpm-reportes-detail-img" class="wpm-reportes-detail-img" alt="Reporte">
+                <div class="wpm-reportes-detail-acciones">
+                    <div class="wpm-btn-split">
+                        <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-reportes-detail-descargar">
+                            <i class="fas fa-download"></i> Descargar
+                        </button>
+                        <div class="wpm-btn-split-divider"></div>
+                        <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-reportes-detail-compartir">
+                            <i class="fas fa-share-alt"></i> Compartir
+                        </button>
+                    </div>
+                </div>
+                <div class="wpm-texto-gen-wrapper">
+                    <textarea id="wpm-reportes-detail-texto" class="wpm-textarea-gen" rows="6" readonly></textarea>
+                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-detail-texto" title="Copiar texto">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+                <button class="wpm-reporte-detail-eliminar" id="wpm-reportes-detail-eliminar">
+                    <i class="fas fa-trash-alt"></i> Eliminar reporte
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button id="wpm-btn-reportes" class="wpm-btn-camara-flotante" type="button"
+        aria-label="Ver mis reportes guardados" title="Mis Reportes">
+        <i class="fas fa-images" aria-hidden="true"></i>
+        <span class="wpm-btn-camara-texto">Mis Reportes</span>
+    </button>
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
     <script>
         window.addEventListener('load', function () {
             var preloader = document.getElementById('bac-preloader');
+            var btnReportes = document.getElementById('wpm-btn-reportes');
             if (preloader) {
                 setTimeout(function () { preloader.classList.add('hidden'); }, 400);
                 setTimeout(function () { preloader.remove(); }, 1000);
+            }
+            var btnReportes = document.getElementById('wpm-btn-reportes');
+            if (btnReportes) {
+                var inicialActiva = true;
+                setTimeout(function () {
+                    btnReportes.classList.add('wpm-btn-camara-visible', 'wpm-btn-camara-float-anim', 'wpm-btn-camara-expandido');
+                }, 1100);
+                setTimeout(function () {
+                    btnReportes.classList.remove('wpm-btn-camara-expandido');
+                    inicialActiva = false;
+                }, 5000);
+                btnReportes.addEventListener('mouseenter', function () {
+                    if (!inicialActiva) btnReportes.classList.add('wpm-btn-camara-expandido');
+                });
+                btnReportes.addEventListener('mouseleave', function () {
+                    if (!inicialActiva) btnReportes.classList.remove('wpm-btn-camara-expandido');
+                });
             }
         });
     </script>

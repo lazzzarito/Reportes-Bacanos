@@ -71,11 +71,4 @@ Tenemos una opción para cada situación. Los reportes están organizados con co
 
 Esta herramienta es completamente gratuita y no contiene publicidad. Su único fin es el bienestar de los animales.
 
-Si deseas apoyar el desarrollo, mantenimiento de este sitio y las misiones de rescate de animales en Cuba, puedes realizar una [donación directa a BACuba](https://bacuba.org/donate).
-
----
-
-<p align="left">
-  <strong>🐾 Juntos por el Bienestar Animal 🐾</strong><br>
-  <a href="https://bacuba.org">bacuba.org</a> · <a href="https://instagram.com/bac_org">@bac_org</a>
-</p>
+Si deseas apoyar el desarrollo, mantenimiento de este sitio y las misiones de rescate de animales en Cuba, puedes realizar una [donación directa a BAC](https://bacuba.org/donate).
