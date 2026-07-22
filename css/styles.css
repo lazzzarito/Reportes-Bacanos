@@ -210,32 +210,17 @@ html {
 .bac-preloader-logo {
     height: 120px;
     width: auto;
-    animation: bac-pulse 1.2s ease-in-out infinite, bac-float 2s ease-in-out infinite;
+    animation: bac-pulse 1.2s ease-in-out infinite;
 }
 
 @keyframes bac-pulse {
-
-    0%,
-    100% {
+    0%, 100% {
         opacity: 1;
         transform: scale(1);
     }
-
     50% {
         opacity: 0.6;
         transform: scale(0.92);
-    }
-}
-
-@keyframes bac-float {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
     }
 }
 
@@ -1459,6 +1444,7 @@ html::-webkit-scrollbar {
         animation: wpm-slide-up 0.3s ease;
     }
 }
+@media (prefers-color-scheme: dark) {
     .wpm-generator-wrapper {
         background: #121212;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);

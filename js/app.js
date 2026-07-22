@@ -78,6 +78,10 @@
         detailEliminar: document.getElementById('wpm-reportes-detail-eliminar'),
         btnCopiarDetailTexto: document.getElementById('wpm-btn-copiar-detail-texto'),
         cartel: document.getElementById('wpm-plantilla'),
+        wrapper: document.querySelector('.wpm-generator-wrapper'),
+        plantillaHeaderLeft: document.querySelector('.wpm-plantilla-header-left'),
+        datosPlantilla: document.querySelectorAll('.wpm-dato'),
+        cuadrosFoto: document.getElementById('wpm-cuadros-foto'),
     };
 
     function actualizarTodo() {
@@ -114,6 +118,7 @@
     }
 
     function actualizarEstado() {
+        el._iconosCache = null;
         var opt = el.estado.options[el.estado.selectedIndex];
         var color = opt.getAttribute('data-color');
         var textoColor = opt.getAttribute('data-texto');
@@ -143,14 +148,12 @@
             el.cartel.style.background = color;
         }
 
-        var wrapper = document.querySelector('.wpm-generator-wrapper');
-        if (wrapper) {
-            wrapper.style.setProperty('--wpm-accent', color);
-            wrapper.style.setProperty('--wpm-accent-light', lightenColor(color, 0.6));
+        if (el.wrapper) {
+            el.wrapper.style.setProperty('--wpm-accent', color);
+            el.wrapper.style.setProperty('--wpm-accent-light', lightenColor(color, 0.6));
         }
-        var detailOv = document.querySelector('.wpm-reportes-detail-overlay');
-        if (detailOv) {
-            detailOv.style.setProperty('--wpm-accent', color);
+        if (el.detailOverlay) {
+            el.detailOverlay.style.setProperty('--wpm-accent', color);
         }
 
         ajustarFontSizeTitulo();
@@ -159,41 +162,45 @@
 
     function ajustarFontSizeTitulo() {
         var elTitulo = el.plantillaTitulo;
-        var padre = document.querySelector('.wpm-plantilla-header-left');
+        var padre = el.plantillaHeaderLeft;
         if (!elTitulo || !padre) return;
         var maxW = padre.offsetWidth - 10;
-        var fs = 18;
-        elTitulo.style.fontSize = fs + 'px';
         var maxLines = 3;
-        for (var intento = 0; intento < 15; intento++) {
+        var low = 11, high = 18, best = 11;
+        while (low <= high) {
+            var mid = Math.floor((low + high) / 2);
+            elTitulo.style.fontSize = mid + 'px';
             var h = elTitulo.offsetHeight;
-            var lineH = fs * 1.2;
-            var lines = Math.round(h / lineH);
-            if ((elTitulo.scrollWidth > maxW || lines > maxLines) && fs > 11) {
-                fs -= 1;
-                elTitulo.style.fontSize = fs + 'px';
+            var lines = Math.round(h / (mid * 1.2));
+            if (elTitulo.scrollWidth <= maxW && lines <= maxLines) {
+                best = mid;
+                low = mid + 1;
             } else {
-                break;
+                high = mid - 1;
             }
         }
+        elTitulo.style.fontSize = best + 'px';
     }
 
     function ajustarFontSizeDatos() {
-        var datos = document.querySelectorAll('.wpm-dato');
+        var datos = el.datosPlantilla;
         for (var i = 0; i < datos.length; i++) {
             var d = datos[i];
             var span = d.querySelector('span');
             if (!span || !span.textContent.trim()) continue;
-            var fs = parseInt(window.getComputedStyle(span).fontSize) || 13;
-            span.style.fontSize = fs + 'px';
-            for (var intento = 0; intento < 12; intento++) {
-                if (span.scrollHeight > d.clientHeight && fs > 10) {
-                    fs -= 1;
-                    span.style.fontSize = fs + 'px';
+            var startFs = parseInt(window.getComputedStyle(span).fontSize) || 13;
+            var low = 10, high = startFs, best = 10;
+            while (low <= high) {
+                var mid = Math.floor((low + high) / 2);
+                span.style.fontSize = mid + 'px';
+                if (span.scrollHeight <= d.clientHeight) {
+                    best = mid;
+                    low = mid + 1;
                 } else {
-                    break;
+                    high = mid - 1;
                 }
             }
+            span.style.fontSize = best + 'px';
         }
     }
 
@@ -377,7 +384,12 @@
     }
 
     function actualizarFotosPrevisualizacion() {
-        var cuadrosContainer = document.querySelector('.wpm-cuadros-foto');
+        // Cleanup old document-level listeners
+        if (el._cleanupFotos) {
+            el._cleanupFotos.forEach(function(fn) { fn(); });
+        }
+        el._cleanupFotos = [];
+        var cuadrosContainer = el.cuadrosFoto;
         if (!cuadrosContainer) return;
         var hiddenInput = el.fotosInput;
         var camaraInput = el.fotosCamara;
@@ -512,7 +524,7 @@
             ctn.appendChild(ctrls);
 
             // Drag to pan (mouse + touch)
-            (function(fd, elBg, elCtn) {
+            (function(fd, elBg, elCtn, cleanups) {
                 var dragging = false;
                 var startX, startY, startOffX, startOffY;
                 function iniciarArrastre(ex, ey) {
@@ -529,29 +541,39 @@
                     elBg.style.backgroundPosition = 'calc(50% + ' + fd.offsetX + 'px) calc(50% + ' + fd.offsetY + 'px)';
                 }
                 function terminarArrastre() { dragging = false; }
-                elCtn.addEventListener('mousedown', function(e) {
+                function onMouseDown(e) {
                     if (e.target !== elCtn && e.target !== elBg) return;
                     if (e.target.closest('.wpm-foto-controles')) return;
                     if (e.target.closest('.wpm-resize-handle')) return;
                     e.preventDefault();
                     iniciarArrastre(e.clientX, e.clientY);
-                });
-                elCtn.addEventListener('touchstart', function(e) {
+                }
+                function onTouchStart(e) {
                     if (e.target.closest('.wpm-foto-controles')) return;
                     if (e.target.closest('.wpm-resize-handle')) return;
                     e.preventDefault();
                     var t = e.touches[0];
                     iniciarArrastre(t.clientX, t.clientY);
-                }, { passive: false });
-                document.addEventListener('mousemove', function(e) { moverArrastre(e.clientX, e.clientY); });
-                document.addEventListener('touchmove', function(e) {
+                }
+                function onMouseMove(e) { moverArrastre(e.clientX, e.clientY); }
+                function onTouchMove(e) {
                     if (!dragging) return;
                     var t = e.touches[0];
                     moverArrastre(t.clientX, t.clientY);
-                }, { passive: false });
+                }
+                elCtn.addEventListener('mousedown', onMouseDown);
+                elCtn.addEventListener('touchstart', onTouchStart, { passive: false });
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('touchmove', onTouchMove, { passive: false });
                 document.addEventListener('mouseup', terminarArrastre);
                 document.addEventListener('touchend', terminarArrastre);
-            })(fotoData, bg, ctn);
+                cleanups.push(function() {
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('touchmove', onTouchMove);
+                    document.removeEventListener('mouseup', terminarArrastre);
+                    document.removeEventListener('touchend', terminarArrastre);
+                });
+            })(fotoData, bg, ctn, el._cleanupFotos);
 
             // Resize handle (except last photo)
             if (fotos.length > 1 && j < fotos.length - 1) {
@@ -562,7 +584,7 @@
                 handle.textContent = '\u21F4';
                 ctn.appendChild(handle);
 
-                (function(fd, nextFd, hdl, gridEl, fotosArr) {
+                (function(fd, nextFd, hdl, gridEl, fotosArr, cleanups) {
                     var resizing = false;
                     var startX, startFlex1, startFlex2;
                     function iniciarRedimension(e) {
@@ -601,7 +623,13 @@
                     document.addEventListener('touchmove', moverRedimension, { passive: false });
                     document.addEventListener('mouseup', terminarRedimension);
                     document.addEventListener('touchend', terminarRedimension);
-                })(fotoData, fotos[j + 1], handle, grid, fotos);
+                    cleanups.push(function() {
+                        document.removeEventListener('mousemove', moverRedimension);
+                        document.removeEventListener('touchmove', moverRedimension);
+                        document.removeEventListener('mouseup', terminarRedimension);
+                        document.removeEventListener('touchend', terminarRedimension);
+                    });
+                })(fotoData, fotos[j + 1], handle, grid, fotos, el._cleanupFotos);
             }
 
             grid.appendChild(ctn);
@@ -611,6 +639,9 @@
     }
 
     function eliminarFoto(idx) {
+        if (fotos[idx] && fotos[idx].url) {
+            URL.revokeObjectURL(fotos[idx].url);
+        }
         fotos.splice(idx, 1);
         actualizarFotosPrevisualizacion();
         actualizarTexto();
@@ -944,6 +975,9 @@
     }
 
     function obtenerIconosBlancosCss(ns) {
+        if (el._iconosCache && el._iconosCache.ns === ns) {
+            return el._iconosCache.css;
+        }
         var css = '';
         var icons = el.cartel.querySelectorAll('.fas, .fab');
         var seen = {};
@@ -973,6 +1007,8 @@
             try { svgReEncoded = encodeURIComponent(svgDecoded); } catch(e) { continue; }
             css += '.' + ns + ' .' + cls + ':before{background-image:url("data:image/svg+xml,' + svgReEncoded + '")!important}';
         }
+        el._iconosCache = { ns: ns, css: css };
+        return css;
         return css;
     }
 
@@ -1371,6 +1407,27 @@
         }
     }
 
+    function trapearFocus(overlay) {
+        return function(e) {
+            if (e.key !== 'Tab') return;
+            var focusable = overlay.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            if (!focusable.length) return;
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (e.shiftKey) {
+                if (document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else {
+                if (document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        };
+    }
+
     var reporteActual = null;
 
     function verReporte(id) {
@@ -1387,6 +1444,8 @@
         el.detailOverlay.style.display = 'flex';
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
+        el._lastFocus = document.activeElement;
+        setTimeout(function() { el.detailClose.focus(); }, 50);
     }
 
     el.detailDescargar.addEventListener('click', function() {
@@ -1433,18 +1492,22 @@
         el.reportesOverlay.style.display = 'flex';
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
+        el._lastFocus = document.activeElement;
+        setTimeout(function() { el.reportesClose.focus(); }, 50);
     });
 
     function cerrarReportes() {
         el.reportesOverlay.style.display = 'none';
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
+        if (el._lastFocus) el._lastFocus.focus();
     }
 
     el.reportesClose.addEventListener('click', cerrarReportes);
     el.reportesOverlay.addEventListener('click', function(e) {
         if (e.target === el.reportesOverlay) cerrarReportes();
     });
+    el.reportesOverlay.addEventListener('keydown', trapearFocus(el.reportesOverlay));
 
     function cerrarDetail() {
         el.detailOverlay.style.display = 'none';
@@ -1452,12 +1515,14 @@
             document.documentElement.style.overflow = '';
             document.body.style.overflow = '';
         }
+        if (el._lastFocus) el._lastFocus.focus();
     }
 
     el.detailClose.addEventListener('click', cerrarDetail);
     el.detailOverlay.addEventListener('click', function(e) {
         if (e.target === el.detailOverlay) cerrarDetail();
     });
+    el.detailOverlay.addEventListener('keydown', trapearFocus(el.detailOverlay));
 
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
@@ -1484,10 +1549,14 @@
         el.fieldUltimaVez.style.display = 'none';
     }
 
+    var resizeTimer;
     window.addEventListener('resize', function() {
-        posicionarPill();
-        ajustarFontSizeTitulo();
-        ajustarFontSizeDatos();
-        actualizarEscala();
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            posicionarPill();
+            ajustarFontSizeTitulo();
+            ajustarFontSizeDatos();
+            actualizarEscala();
+        }, 150);
     });
 })();

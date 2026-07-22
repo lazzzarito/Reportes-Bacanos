@@ -18,7 +18,7 @@
     <link rel="canonical" href="https://reportes-bacanos.vercel.app/">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="apple-touch-icon" href="img/icon.webp">
 
     <!-- Open Graph -->
@@ -27,9 +27,9 @@
         content="Reportes Bacanos — El creador de carteles para salvar y proteger vidas de animales en Cuba">
     <meta property="og:description"
         content="Creador de carteles gratuito y solidario para salvar y proteger vidas de animales en Cuba. Diseña un cartel visual hermoso, ordenado y profesional en menos de un minuto.">
-    <meta property="og:image" content="https://reportes-bacanos.vercel.app/img/logo.png">
-    <meta property="og:image:secure_url" content="https://reportes-bacanos.vercel.app/img/logo.png">
-    <meta property="og:image:type" content="image/png">
+    <meta property="og:image" content="https://reportes-bacanos.vercel.app/img/logo.webp">
+    <meta property="og:image:secure_url" content="https://reportes-bacanos.vercel.app/img/logo.webp">
+    <meta property="og:image:type" content="image/webp">
     <meta property="og:image:alt" content="Reportes Bacanos — Bienestar Animal Cuba">
     <meta property="og:url" content="https://reportes-bacanos.vercel.app/">
     <meta property="og:site_name" content="Reportes Bacanos">
@@ -41,7 +41,7 @@
         content="Reportes Bacanos — El creador de carteles para salvar y proteger vidas de animales en Cuba">
     <meta name="twitter:description"
         content="Creador de carteles gratuito y solidario para salvar y proteger vidas de animales en Cuba. Diseña un cartel visual hermoso, ordenado y profesional en menos de un minuto.">
-    <meta name="twitter:image" content="https://reportes-bacanos.vercel.app/img/logo.png">
+    <meta name="twitter:image" content="https://reportes-bacanos.vercel.app/img/logo.webp">
     <meta name="twitter:site" content="@bac_org">
 
     <!-- Preconnect -->
@@ -54,7 +54,8 @@
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
     <link rel="stylesheet" href="css/styles.css">
 
     <!-- Structured Data -->
@@ -89,14 +90,15 @@
 
 <body>
     <div class="bac-preloader" id="bac-preloader">
-        <img src="img/icon.webp" alt="BAC" class="bac-preloader-logo">
+        <img src="img/icon.webp" alt="BAC" class="bac-preloader-logo" width="80" height="80">
     </div>
+    <main>
     <header class="bac-header">
         <div class="bac-header-inner">
             <div class="bac-header-left">
                 <a href="#" class="bac-header-logo-link"
                     onclick="var s=document.documentElement;var start=s.scrollTop;var t=Date.now();var d=200;(function f(){var p=Math.min((Date.now()-t)/d,1);s.scrollTop=start*(1-p);if(p<1)requestAnimationFrame(f)})();return false;">
-                    <img src="img/icon.webp" alt="BAC" class="bac-header-logo">
+                    <img src="img/icon.webp" alt="BAC" class="bac-header-logo" width="500" height="500">
                 </a>
             </div>
             <nav class="bac-header-right">
@@ -409,6 +411,7 @@
             </div>
         </div>
     </div>
+    </main>
     <footer class="bac-footer">
         <div class="bac-footer-inner">
             <span>&copy; 2026 Bienestar Animal Cuba &mdash; <a href="#" target="_blank" rel="noopener noreferrer"
@@ -418,7 +421,7 @@
         </div>
     </footer>
     <!-- Mis Reportes Modal -->
-    <div class="wpm-reportes-overlay" id="wpm-reportes-overlay" style="display:none">
+    <div class="wpm-reportes-overlay" id="wpm-reportes-overlay" role="dialog" aria-modal="true" aria-label="Mis Reportes" style="display:none">
         <div class="wpm-reportes-panel" id="wpm-reportes-panel">
             <div class="wpm-reportes-header">
                 <h2><i class="fas fa-clipboard-list"></i> Mis Reportes</h2>
@@ -437,7 +440,7 @@
     </div>
 
     <!-- Mis Reportes Detail Modal -->
-    <div class="wpm-reportes-detail-overlay" id="wpm-reportes-detail-overlay" style="display:none">
+    <div class="wpm-reportes-detail-overlay" id="wpm-reportes-detail-overlay" role="dialog" aria-modal="true" aria-label="Detalle del reporte" style="display:none">
         <div class="wpm-reportes-detail-panel" id="wpm-reportes-detail-panel">
             <div class="wpm-reportes-detail-header">
                 <h2 id="wpm-reportes-detail-title">Reporte</h2>
@@ -476,8 +479,8 @@
         <i class="fas fa-images" aria-hidden="true"></i>
         <span class="wpm-btn-camara-texto">Mis Reportes</span>
     </button>
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
     <script>
         window.addEventListener('load', function () {
             var preloader = document.getElementById('bac-preloader');
