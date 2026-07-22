@@ -1104,6 +1104,56 @@ html {
     box-shadow: -4px 0 24px rgba(0,0,0,0.15);
 }
 
+.wpm-info-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.wpm-info-body.markdown-body {
+    box-sizing: border-box;
+    min-height: 0;
+}
+
+.wpm-terminos-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.wpm-terminos-body h3 {
+    font-size: 15px;
+    margin: 20px 0 8px;
+    color: #222;
+}
+
+.wpm-terminos-body h3:first-child {
+    margin-top: 0;
+}
+
+.wpm-terminos-body p {
+    margin: 0 0 10px;
+}
+
+.wpm-terminos-body ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+}
+
+.wpm-terminos-body ul li {
+    margin-bottom: 4px;
+}
+
+@media (max-width: 800px) {
+    .wpm-info-body,
+    .wpm-terminos-body {
+        padding: 16px 20px;
+    }
+}
+
 @keyframes wpm-slide-right {
     from { transform: translateX(100%); }
     to { transform: translateX(0); }
@@ -1455,6 +1505,15 @@ html::-webkit-scrollbar {
 .wpm-textarea-gen::-webkit-scrollbar-track,
 .wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar-track {
     background: transparent;
+}
+
+.wpm-info-body,
+.wpm-terminos-body {
+    scrollbar-width: none;
+}
+.wpm-info-body::-webkit-scrollbar,
+.wpm-terminos-body::-webkit-scrollbar {
+    display: none;
 }
 
 /* Mobile styles */
@@ -2344,5 +2403,27 @@ html::-webkit-scrollbar {
     .wpm-textarea-gen::-webkit-scrollbar-thumb,
     .wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar-thumb {
         background: rgba(255,255,255,0.15);
+    }
+    .wpm-info-body.markdown-body {
+        color: #c9d1d9;
+    }
+    .wpm-info-body.markdown-body a {
+        color: #58a6ff;
+    }
+    .wpm-info-body.markdown-body h1,
+    .wpm-info-body.markdown-body h2 {
+        border-bottom-color: #21262d;
+    }
+    .wpm-info-body.markdown-body img {
+        background: transparent;
+    }
+    .wpm-terminos-body {
+        color: #c9d1d9;
+    }
+    .wpm-terminos-body h3 {
+        color: #e0e0e0;
+    }
+    .wpm-terminos-body a {
+        color: #58a6ff;
     }
 }

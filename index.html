@@ -11,15 +11,31 @@
         content="creador de carteles, carteles de animales, bienestar animal cuba, BAC, animales perdidos, adopción, rescate, cuba, hogar temporal, reportes bacanos">
     <meta name="author" content="1azarito & Bienestar Animal Cuba (BAC)">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#e74c3c">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Reportes Bacanos">
     <link rel="canonical" href="https://reportes-bacanos.vercel.app/">
+    <script>
+        (function() {
+            var isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+            var themeColor = document.createElement('meta');
+            themeColor.name = 'theme-color';
+            themeColor.content = isDark ? '#121212' : '#e74c3c';
+            document.head.appendChild(themeColor);
+            var manifest = document.createElement('link');
+            manifest.rel = 'manifest';
+            manifest.href = isDark ? 'manifest-dark.json' : 'manifest-light.json';
+            document.head.appendChild(manifest);
+        })();
+    </script>
+    <noscript>
+        <meta name="theme-color" content="#e74c3c">
+        <link rel="manifest" href="manifest-light.json">
+    </noscript>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="apple-touch-icon" href="img/icon.webp">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -52,17 +68,11 @@
 
     <!-- Resources -->
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-    <script type="importmap">
-    {
-        "imports": {
-            "cuelume": "https://cdn.jsdelivr.net/npm/cuelume@0.1.0/+esm"
-        }
-    }
-    </script>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown.min.css">
     <link rel="stylesheet" href="css/styles.css">
 
     <!-- Structured Data -->
@@ -113,7 +123,7 @@
                     class="bac-header-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="https://facebook.com/bacuba.org" target="_blank" rel="noopener noreferrer"
                     class="bac-header-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://wa.me/5352585075" target="_blank" rel="noopener noreferrer" class="bac-header-icon"
+                <a href="https://wa.me/34607056994" target="_blank" rel="noopener noreferrer" class="bac-header-icon"
                     title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 <a href="https://twitter.com/bac_org" target="_blank" rel="noopener noreferrer" class="bac-header-icon"
                     title="Twitter"><i class="fab fa-x-twitter"></i></a>
@@ -421,9 +431,10 @@
     </main>
     <footer class="bac-footer">
         <div class="bac-footer-inner">
-            <span>&copy; 2026 Bienestar Animal Cuba &mdash; <a href="#" target="_blank" rel="noopener noreferrer"
-                    class="bac-footer-link">Términos y Condiciones</a> &middot; <a href="#"
-                    class="bac-footer-link" id="wpm-btn-embed">Úsalo en tu web</a>.</span>
+            <span>&copy; 2026 Bienestar Animal Cuba &mdash; <a href="#"
+                    class="bac-footer-link" id="wpm-btn-terminos">Términos y Condiciones</a> &middot; <a href="#"
+                     class="bac-footer-link" id="wpm-btn-embed">Úsalo en tu web</a> &middot; <a href="#"
+                     class="bac-footer-link" id="wpm-btn-info">Información</a>.</span>
             <span>Made with ❤️‍🔥 by <a href="https://1azarito.vercel.app" target="_blank" rel="noopener noreferrer"
                     class="bac-footer-credit">1azarito</a></span>
         </div>
@@ -507,6 +518,86 @@
         </div>
     </div>
 
+    <!-- Informacion Modal -->
+    <div class="wpm-reportes-overlay" id="wpm-info-overlay" role="dialog" aria-modal="true" aria-label="Información" style="display:none">
+        <div class="wpm-reportes-panel" id="wpm-info-panel">
+            <div class="wpm-reportes-header">
+                <h2><i class="fas fa-info-circle"></i> Información</h2>
+                <button class="wpm-reportes-close" id="wpm-info-close" title="Cerrar" data-cuelume-press>
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wpm-info-body markdown-body" id="wpm-info-body">
+                <div style="text-align:center;padding:40px 20px;color:#999">
+                    <i class="fas fa-spinner fa-spin" style="font-size:32px"></i>
+                    <p style="margin-top:12px">Cargando información...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminos y Condiciones Modal -->
+    <div class="wpm-reportes-overlay" id="wpm-terminos-overlay" role="dialog" aria-modal="true" aria-label="Términos y Condiciones" style="display:none">
+        <div class="wpm-reportes-panel" id="wpm-terminos-panel">
+            <div class="wpm-reportes-header">
+                <h2><i class="fas fa-file-contract"></i> Términos y Condiciones</h2>
+                <button class="wpm-reportes-close" id="wpm-terminos-close" title="Cerrar" data-cuelume-press>
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wpm-terminos-body" id="wpm-terminos-body">
+                <h3>1. Aceptación de los términos</h3>
+                <p>Al acceder y utilizar Reportes Bacanos, usted acepta cumplir y quedar vinculado por estos Términos y Condiciones. Si no está de acuerdo con alguna parte de estos términos, no podrá utilizar el servicio.</p>
+
+                <h3>2. Descripción del servicio</h3>
+                <p>Reportes Bacanos es una herramienta web gratuita, sin ánimo de lucro, desarrollada por <strong>1azarito</strong> en apoyo a <strong>Bienestar Animal Cuba (BAC)</strong>. Su propósito es facilitar la creación de carteles visuales para la difusión de casos de animales en situación de vulnerabilidad en Cuba, incluyendo pérdidas, adopciones, rescates, emergencias veterinarias y otros fines relacionados con el bienestar animal.</p>
+                <p>La herramienta opera íntegramente en el navegador del usuario. No se almacena ni transmite información personal a servidores externos. Los datos ingresados, las imágenes subidas y los reportes guardados residen exclusivamente en el almacenamiento local (<em>localStorage</em>) del dispositivo del usuario.</p>
+
+                <h3>3. Uso responsable</h3>
+                <p>El usuario se compromete a utilizar la herramienta de manera ética y responsable, específicamente para fines relacionados con el bienestar animal. Queda prohibido:</p>
+                <ul>
+                    <li>Utilizar la herramienta para difundir información falsa, engañosa o malintencionada.</li>
+                    <li>Subir imágenes que contengan contenido violento, discriminatorio, ilegal o que atente contra la dignidad de las personas o animales.</li>
+                    <li>Suplantar la identidad de personas u organizaciones.</li>
+                    <li>Utilizar la herramienta con fines comerciales, publicitarios o políticos no relacionados con su propósito solidario.</li>
+                </ul>
+
+                <h3>4. Privacidad y protección de datos</h3>
+                <p>Reportes Bacanos no recopila, almacena ni comparte datos personales con terceros. Toda la información que el usuario introduce en el formulario se procesa localmente en su dispositivo. Las imágenes subidas se convierten en objetos URL en memoria y no son enviadas a ningún servidor. Los reportes guardados se almacenan únicamente en el <em>localStorage</em> del navegador y pueden ser eliminados por el usuario en cualquier momento.</p>
+                <p>No obstante, al compartir voluntariamente los carteles generados en redes sociales u otros medios, el usuario es responsable de la información que incluye en ellos (como números de teléfono o direcciones).</p>
+
+                <h3>5. Propiedad intelectual</h3>
+                <p>El diseño, código fuente, logotipos y elementos visuales de Reportes Bacanos son propiedad de sus respectivos autores. Se concede al usuario una licencia limitada, no exclusiva e intransferible para utilizar la herramienta según lo previsto. Queda prohibida la reproducción, distribución o modificación no autorizada del software.</p>
+                <p>Las imágenes y marcas de <strong>Bienestar Animal Cuba (BAC)</strong> son propiedad de dicha organización y se utilizan con permiso expreso.</p>
+
+                <h3>6. Limitación de responsabilidad</h3>
+                <p>Reportes Bacanos se proporciona "tal cual", sin garantías de ningún tipo, ya sean expresas o implícitas. Los desarrolladores no serán responsables por:</p>
+                <ul>
+                    <li>Daños directos o indirectos derivados del uso o la imposibilidad de uso de la herramienta.</li>
+                    <li>La veracidad, integridad o actualidad de la información ingresada por los usuarios.</li>
+                    <li>El uso que terceros hagan de los carteles o información compartida a través de la herramienta.</li>
+                    <li>La pérdida de datos almacenados en el <em>localStorage</em> del navegador debido a acciones del usuario o del sistema.</li>
+                </ul>
+
+                <h3>7. Dependencias de terceros</h3>
+                <p>La herramienta utiliza bibliotecas de terceros como html2canvas, Font Awesome, Google Fonts y otras, cada una sujeta a sus propios términos y licencias. El funcionamiento offline depende de la capacidad del navegador para almacenar en caché estos recursos a través del Service Worker.</p>
+
+                <h3>8. Modificaciones</h3>
+                <p>Nos reservamos el derecho de modificar estos términos en cualquier momento. Los cambios entrarán en vigor inmediatamente después de su publicación. Se recomienda al usuario revisar periódicamente esta sección.</p>
+
+                <h3>9. Contacto</h3>
+                <p>Para consultas, sugerencias o reportar uso inapropiado, puede contactar a través de:</p>
+                <ul>
+                    <li><strong>Bienestar Animal Cuba (BAC):</strong> <a href="https://bacuba.org" target="_blank" rel="noopener noreferrer">bacuba.org</a></li>
+                    <li><strong>Desarrollador:</strong> <a href="https://1azarito.vercel.app" target="_blank" rel="noopener noreferrer">1azarito</a></li>
+                    <li><strong>WhatsApp BAC:</strong> <a href="https://wa.me/34607056994" target="_blank" rel="noopener noreferrer">+34 607 05 69 94</a></li>
+                </ul>
+
+                <p style="margin-top:20px;font-size:12px;color:#999;text-align:center">Última actualización: Julio 2026</p>
+            </div>
+        </div>
+    </div>
+
     <button id="wpm-btn-reportes" class="wpm-btn-camara-flotante" type="button"
         aria-label="Ver mis reportes guardados" title="Mis Reportes" data-cuelume-press>
         <i class="fas fa-images" aria-hidden="true"></i>
@@ -576,6 +667,84 @@
             });
         })();
 
+        // Informacion modal
+        (function() {
+            var btnInfo = document.getElementById('wpm-btn-info');
+            var infoOverlay = document.getElementById('wpm-info-overlay');
+            var infoClose = document.getElementById('wpm-info-close');
+            var infoBody = document.getElementById('wpm-info-body');
+
+            function abrirInfo() {
+                if (infoOverlay) infoOverlay.style.display = 'flex';
+                document.documentElement.style.overflow = 'hidden';
+                document.body.style.overflow = 'hidden';
+                if (infoBody && !infoBody.dataset.cargado) {
+                    infoBody.dataset.cargado = '1';
+                    fetch('README.md').then(function(r) { return r.text(); }).then(function(md) {
+                        if (typeof marked !== 'undefined') {
+                            infoBody.innerHTML = marked.parse(md);
+                        } else {
+                            var script = document.createElement('script');
+                            script.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
+                            script.onload = function() {
+                                infoBody.innerHTML = marked.parse(md);
+                            };
+                            document.body.appendChild(script);
+                        }
+                    }).catch(function() {
+                        infoBody.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#999"><i class="fas fa-exclamation-triangle" style="font-size:32px"></i><p style="margin-top:12px">No se pudo cargar la información.</p></div>';
+                    });
+                }
+            }
+
+            function cerrarInfo() {
+                if (infoOverlay) infoOverlay.style.display = 'none';
+                document.documentElement.style.overflow = '';
+                document.body.style.overflow = '';
+            }
+
+            if (btnInfo) btnInfo.addEventListener('click', function(e) { e.preventDefault(); abrirInfo(); });
+            if (infoClose) infoClose.addEventListener('click', cerrarInfo);
+            if (infoOverlay) infoOverlay.addEventListener('click', function(e) {
+                if (e.target === infoOverlay) cerrarInfo();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && infoOverlay && infoOverlay.style.display !== 'none' && infoOverlay.style.display !== '') {
+                    cerrarInfo();
+                }
+            });
+        })();
+
+        // Terminos y Condiciones modal
+        (function() {
+            var btnTerminos = document.getElementById('wpm-btn-terminos');
+            var terminosOverlay = document.getElementById('wpm-terminos-overlay');
+            var terminosClose = document.getElementById('wpm-terminos-close');
+
+            function abrirTerminos() {
+                if (terminosOverlay) terminosOverlay.style.display = 'flex';
+                document.documentElement.style.overflow = 'hidden';
+                document.body.style.overflow = 'hidden';
+            }
+
+            function cerrarTerminos() {
+                if (terminosOverlay) terminosOverlay.style.display = 'none';
+                document.documentElement.style.overflow = '';
+                document.body.style.overflow = '';
+            }
+
+            if (btnTerminos) btnTerminos.addEventListener('click', function(e) { e.preventDefault(); abrirTerminos(); });
+            if (terminosClose) terminosClose.addEventListener('click', cerrarTerminos);
+            if (terminosOverlay) terminosOverlay.addEventListener('click', function(e) {
+                if (e.target === terminosOverlay) cerrarTerminos();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && terminosOverlay && terminosOverlay.style.display !== 'none' && terminosOverlay.style.display !== '') {
+                    cerrarTerminos();
+                }
+            });
+        })();
+
         window.addEventListener('load', function () {
             var preloader = document.getElementById('bac-preloader');
             var btnReportes = document.getElementById('wpm-btn-reportes');
@@ -603,10 +772,26 @@
         });
     </script>
     <script type="module">
-        import { bind, play, setEnabled } from 'cuelume';
-        bind();
-        window.cuelumePlay = play;
-        window.cuelumeSetEnabled = setEnabled;
+        import { bind, play, setEnabled } from 'https://cdn.jsdelivr.net/npm/cuelume@0.1.2/+esm';
+        try {
+            bind();
+            window.cuelumePlay = play;
+            window.cuelumeSetEnabled = setEnabled;
+            // kickstart AudioContext on first user tap
+            document.addEventListener('pointerdown', function kick() {
+                try { play('chime'); } catch (e) {}
+                document.removeEventListener('pointerdown', kick);
+            });
+        } catch (e) {
+            console.warn('Cuelume no cargó:', e);
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js');
+            });
+        }
     </script>
 </body>
 

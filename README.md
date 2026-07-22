@@ -4,7 +4,7 @@
 
 Esta es una herramienta gratuita y solidaria creada por [1azarito](https://1azarito.vercel.app) para apoyar la hermosa labor de [Bienestar Animal Cuba (BAC)](https://bacuba.org). Nuestra misión es que cada animalito que necesite ayuda reciba la atención y difusión que se merece de la manera más rápida y bonita posible.
 
-![Logo de Bienestar Animal Cuba](img/logo-bac.png)
+![Logo de Bienestar Animal Cuba](img/README.webp)
 
 ---
 
@@ -64,6 +64,8 @@ Tenemos una opción para cada situación. Los reportes están organizados con co
 * **Llévalo en tu teléfono:** La página está optimizada para celulares. Si estás en la calle y ves un caso, puedes rellenar el formulario y generar el cartel en ese mismo instante.
 * **Sin instalaciones:** No tienes que descargar ninguna aplicación de tiendas externas ni registrar cuentas pesadas. Solo entra a la web y empieza a usarlo.
 * **Funciona en todos lados:** Es totalmente compatible con computadoras, tablets y cualquier celular moderno.
+* **Funciona sin internet:** Después de visitar el sitio una vez con conexión, puedes usarlo sin internet. Los carteles se generan y descargan igual.
+* **Instálala como app:** En Android/Chrome verás un aviso para agregarla a la pantalla de inicio como una app nativa.
 
 ---
 
