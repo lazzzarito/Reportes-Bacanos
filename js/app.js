@@ -1304,6 +1304,7 @@
                 var orig = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
                 btn.classList.add('wpm-btn-copy-success');
+                if (window.cuelumePlay) window.cuelumePlay('success');
                 setTimeout(function() {
                     btn.innerHTML = orig;
                     btn.classList.remove('wpm-btn-copy-success');
@@ -1479,6 +1480,7 @@
                 var orig = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
                 btn.classList.add('wpm-btn-copy-success');
+                if (window.cuelumePlay) window.cuelumePlay('success');
                 setTimeout(function() {
                     btn.innerHTML = orig;
                     btn.classList.remove('wpm-btn-copy-success');

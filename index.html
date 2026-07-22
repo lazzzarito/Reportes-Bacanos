@@ -52,6 +52,13 @@
 
     <!-- Resources -->
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "cuelume": "https://cdn.jsdelivr.net/npm/cuelume@0.1.0/+esm"
+        }
+    }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
@@ -391,7 +398,7 @@
                     <label><i class="fas fa-align-left"></i> Texto para publicar</label>
                     <div class="wpm-texto-gen-wrapper">
                         <textarea id="wpm-texto-generado" class="wpm-textarea-gen" rows="8" readonly></textarea>
-                        <button class="wpm-btn-copy-text" id="wpm-btn-copiar-texto" title="Copiar texto">
+                        <button class="wpm-btn-copy-text" id="wpm-btn-copiar-texto" title="Copiar texto" data-cuelume-press>
                             <i class="fas fa-copy"></i> Copiar
                         </button>
                     </div>
@@ -399,11 +406,11 @@
 
                 <div class="wpm-acciones">
                     <div class="wpm-btn-split">
-                        <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-btn-descargar">
+                        <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-btn-descargar" data-cuelume-press>
                             <i class="fas fa-download"></i> Descargar
                         </button>
                         <div class="wpm-btn-split-divider"></div>
-                        <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-btn-compartir">
+                        <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-btn-compartir" data-cuelume-press>
                             <i class="fas fa-share-alt"></i> Compartir
                         </button>
                     </div>
@@ -415,7 +422,8 @@
     <footer class="bac-footer">
         <div class="bac-footer-inner">
             <span>&copy; 2026 Bienestar Animal Cuba &mdash; <a href="#" target="_blank" rel="noopener noreferrer"
-                    class="bac-footer-link">Términos y Condiciones</a>.</span>
+                    class="bac-footer-link">Términos y Condiciones</a> &middot; <a href="#"
+                    class="bac-footer-link" id="wpm-btn-embed">Úsalo en tu web</a>.</span>
             <span>Made with ❤️‍🔥 by <a href="https://1azarito.vercel.app" target="_blank" rel="noopener noreferrer"
                     class="bac-footer-credit">1azarito</a></span>
         </div>
@@ -425,7 +433,7 @@
         <div class="wpm-reportes-panel" id="wpm-reportes-panel">
             <div class="wpm-reportes-header">
                 <h2><i class="fas fa-clipboard-list"></i> Mis Reportes</h2>
-                <button class="wpm-reportes-close" id="wpm-reportes-close" title="Cerrar">
+                <button class="wpm-reportes-close" id="wpm-reportes-close" title="Cerrar" data-cuelume-press>
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -444,7 +452,7 @@
         <div class="wpm-reportes-detail-panel" id="wpm-reportes-detail-panel">
             <div class="wpm-reportes-detail-header">
                 <h2 id="wpm-reportes-detail-title">Reporte</h2>
-                <button class="wpm-reportes-close" id="wpm-reportes-detail-close" title="Cerrar">
+                <button class="wpm-reportes-close" id="wpm-reportes-detail-close" title="Cerrar" data-cuelume-press>
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -452,36 +460,122 @@
                 <img id="wpm-reportes-detail-img" class="wpm-reportes-detail-img" alt="Reporte">
                 <div class="wpm-reportes-detail-acciones">
                     <div class="wpm-btn-split">
-                        <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-reportes-detail-descargar">
+                        <button class="wpm-btn-split-btn wpm-btn-split-descargar" id="wpm-reportes-detail-descargar" data-cuelume-press>
                             <i class="fas fa-download"></i> Descargar
                         </button>
                         <div class="wpm-btn-split-divider"></div>
-                        <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-reportes-detail-compartir">
+                        <button class="wpm-btn-split-btn wpm-btn-split-compartir" id="wpm-reportes-detail-compartir" data-cuelume-press>
                             <i class="fas fa-share-alt"></i> Compartir
                         </button>
                     </div>
                 </div>
                 <div class="wpm-texto-gen-wrapper">
                     <textarea id="wpm-reportes-detail-texto" class="wpm-textarea-gen" rows="6" readonly></textarea>
-                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-detail-texto" title="Copiar texto">
+                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-detail-texto" title="Copiar texto" data-cuelume-press>
                         <i class="fas fa-copy"></i> Copiar
                     </button>
                 </div>
-                <button class="wpm-reporte-detail-eliminar" id="wpm-reportes-detail-eliminar">
+                <button class="wpm-reporte-detail-eliminar" id="wpm-reportes-detail-eliminar" data-cuelume-press>
                     <i class="fas fa-trash-alt"></i> Eliminar reporte
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Embeber Modal -->
+    <div class="wpm-reportes-overlay" id="wpm-embed-overlay" role="dialog" aria-modal="true" aria-label="Usar en tu página web" style="display:none">
+        <div class="wpm-reportes-panel" id="wpm-embed-panel">
+            <div class="wpm-reportes-header">
+                <h2><i class="fas fa-code"></i> Úsalo en tu página web</h2>
+                <button class="wpm-reportes-close" id="wpm-embed-close" title="Cerrar" data-cuelume-press>
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wpm-reportes-detail-body">
+                <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 20px 12px;color:#999">
+                    <i class="fas fa-globe" style="font-size:48px;margin-bottom:14px;color:#ddd"></i>
+                    <p style="margin:3px 0;font-size:14px;color:#888">Integra el creador de carteles en tu sitio</p>
+                    <p style="margin:3px 0 0;font-size:12px;color:#bbb">Pega este código en WordPress, Wix, Shopify o cualquier página que acepte HTML.</p>
+                </div>
+                <div class="wpm-texto-gen-wrapper">
+                    <textarea id="wpm-embed-code" class="wpm-textarea-gen" rows="4" readonly></textarea>
+                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-embed" title="Copiar código" data-cuelume-press>
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <button id="wpm-btn-reportes" class="wpm-btn-camara-flotante" type="button"
-        aria-label="Ver mis reportes guardados" title="Mis Reportes">
+        aria-label="Ver mis reportes guardados" title="Mis Reportes" data-cuelume-press>
         <i class="fas fa-images" aria-hidden="true"></i>
         <span class="wpm-btn-camara-texto">Mis Reportes</span>
     </button>
     <script src="js/data.js" defer></script>
     <script src="js/app.js" defer></script>
     <script>
+        // Embed mode
+        if (window.location.search.indexOf('embed=1') !== -1) {
+            document.documentElement.classList.add('wpm-embed');
+        }
+
+        // Embeber modal
+        (function() {
+            var btnEmbed = document.getElementById('wpm-btn-embed');
+            var embedOverlay = document.getElementById('wpm-embed-overlay');
+            var embedClose = document.getElementById('wpm-embed-close');
+            var embedCode = document.getElementById('wpm-embed-code');
+            var btnCopiarEmbed = document.getElementById('wpm-btn-copiar-embed');
+
+            if (embedCode) {
+                embedCode.value = '<iframe src="https://reportesbacanos.vercel.app/?embed=1" width="100%" height="900" style="border:none;border-radius:12px" title="Reportes Bacanos - Creador de Carteles"></iframe>';
+            }
+
+            function abrirEmbed() {
+                if (embedOverlay) embedOverlay.style.display = 'flex';
+                document.documentElement.style.overflow = 'hidden';
+                document.body.style.overflow = 'hidden';
+            }
+
+            function cerrarEmbed() {
+                if (embedOverlay) embedOverlay.style.display = 'none';
+                document.documentElement.style.overflow = '';
+                document.body.style.overflow = '';
+            }
+
+            if (btnEmbed) btnEmbed.addEventListener('click', function(e) { e.preventDefault(); abrirEmbed(); });
+            if (embedClose) embedClose.addEventListener('click', cerrarEmbed);
+            if (embedOverlay) embedOverlay.addEventListener('click', function(e) {
+                if (e.target === embedOverlay) cerrarEmbed();
+            });
+
+            if (btnCopiarEmbed && embedCode) {
+                btnCopiarEmbed.addEventListener('click', function() {
+                    var texto = embedCode.value;
+                    if (!texto.trim()) return;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(texto).then(function() {
+                            var orig = btnCopiarEmbed.innerHTML;
+                            btnCopiarEmbed.innerHTML = '<i class="fas fa-check"></i> Copiado';
+                            btnCopiarEmbed.classList.add('wpm-btn-copy-success');
+                            if (window.cuelumePlay) window.cuelumePlay('success');
+                            setTimeout(function() {
+                                btnCopiarEmbed.innerHTML = orig;
+                                btnCopiarEmbed.classList.remove('wpm-btn-copy-success');
+                            }, 2000);
+                        });
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && embedOverlay && embedOverlay.style.display !== 'none' && embedOverlay.style.display !== '') {
+                    cerrarEmbed();
+                }
+            });
+        })();
+
         window.addEventListener('load', function () {
             var preloader = document.getElementById('bac-preloader');
             var btnReportes = document.getElementById('wpm-btn-reportes');
@@ -507,6 +601,12 @@
                 });
             }
         });
+    </script>
+    <script type="module">
+        import { bind, play, setEnabled } from 'cuelume';
+        bind();
+        window.cuelumePlay = play;
+        window.cuelumeSetEnabled = setEnabled;
     </script>
 </body>
 
