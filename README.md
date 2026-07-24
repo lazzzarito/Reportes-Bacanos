@@ -65,7 +65,7 @@ Tenemos una opción para cada situación. Los reportes están organizados con co
 * **Sin instalaciones:** No tienes que descargar ninguna aplicación de tiendas externas ni registrar cuentas pesadas. Solo entra a la web y empieza a usarlo.
 * **Funciona en todos lados:** Es totalmente compatible con computadoras, tablets y cualquier celular moderno.
 * **Funciona sin internet:** Después de visitar el sitio una vez con conexión, puedes usarlo sin internet. Los carteles se generan y descargan igual.
-* **Instálala como app:** En Android/Chrome verás un aviso para agregarla a la pantalla de inicio como una app nativa.
+* **Instálala como app:** En tu navegador verás un aviso para agregarla a la pantalla de inicio como una app nativa, funciona completamente **Offline**.
 
 ---
 
