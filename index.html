@@ -604,6 +604,7 @@
         <span class="wpm-btn-camara-texto">Mis Reportes</span>
     </button>
     <script src="js/data.js" defer></script>
+    <script src="js/readme-content.js"></script>
     <script src="js/app.js" defer></script>
     <script>
         // Embed mode
@@ -680,7 +681,8 @@
                 document.body.style.overflow = 'hidden';
                 if (infoBody && !infoBody.dataset.cargado) {
                     infoBody.dataset.cargado = '1';
-                    fetch('README.md').then(function(r) { return r.text(); }).then(function(md) {
+                    var md = typeof README_CONTENT !== 'undefined' ? README_CONTENT : '';
+                    if (md) {
                         if (typeof marked !== 'undefined') {
                             infoBody.innerHTML = marked.parse(md);
                         } else {
@@ -691,9 +693,9 @@
                             };
                             document.body.appendChild(script);
                         }
-                    }).catch(function() {
+                    } else {
                         infoBody.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#999"><i class="fas fa-exclamation-triangle" style="font-size:32px"></i><p style="margin-top:12px">No se pudo cargar la información.</p></div>';
-                    });
+                    }
                 }
             }
 

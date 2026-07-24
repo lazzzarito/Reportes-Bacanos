@@ -5,6 +5,7 @@ var PRECACHE_URLS = [
   '/css/styles.css',
   '/js/app.js',
   '/js/data.js',
+  '/js/readme-content.js',
   '/img/favicon.png',
   '/img/logo.webp',
   '/img/icon.webp',

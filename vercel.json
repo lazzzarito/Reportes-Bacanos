@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/README.md", "destination": "/README.md" }
-  ]
-}
