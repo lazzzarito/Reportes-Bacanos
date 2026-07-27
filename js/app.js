@@ -1,5 +1,9 @@
 ﻿(function() {
     'use strict';
+
+    /* ============================================
+       Dependencias (desde data.js)
+       ============================================ */
     var estadosTelFijo = ESTADOS_CON_TEL_FIJO;
     var telFijoBAC = TEL_FIJO_BAC;
     var fotos = [];
@@ -10,6 +14,9 @@
     var razasPorEspecie = RAZAS_POR_ESPECIE;
     var provinciasMunicipios = PROVINCIAS_MUNICIPIOS;
 
+    /* ============================================
+       Referencias DOM
+       ============================================ */
     var el = {
         estado: document.getElementById('wpm-estado'),
         nombre: document.getElementById('wpm-nombre'),
@@ -84,6 +91,10 @@
         cuadrosFoto: document.getElementById('wpm-cuadros-foto'),
     };
 
+    /* ============================================
+       Poster — Renderizado del cartel
+       ============================================ */
+
     function actualizarTodo() {
         actualizarSanitario();
         actualizarEstado();
@@ -117,8 +128,28 @@
         return '#' + r.toString(16).padStart(2, '0') + g.toString(16).padStart(2, '0') + b.toString(16).padStart(2, '0');
     }
 
+    var SVG_ICON_MAP = {
+        'fa-circle-exclamation': 'M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z',
+        'fa-rotate': 'M142.9 142.9c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5c0 0 0 0 0 0H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5c7.7-21.8 20.2-42.3 37.8-59.8zM16 312v7.6 .7V440c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2l41.6-41.6c87.6 86.5 228.7 86.2 315.8-1c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.2 62.2-162.7 62.5-225.3 1L185 329c6.9-6.9 8.9-17.2 5.2-26.2s-12.5-14.8-22.2-14.8H48.4h-.7H40c-13.3 0-24 10.7-24 24z',
+        'fa-heart': 'M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z',
+        'fa-paw': 'M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.7 179.3 21.8 165.3s59.7 .9 78.5 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3s29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3zM310.1 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z',
+        'fa-chart-line': 'M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64V400c0 44.2 35.8 80 80 80H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H80c-8.8 0-16-7.2-16-16V64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L240 221.3l57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z',
+        'fa-dove': 'M160.8 96.5c14 17 31 30.9 49.5 42.2c25.9 15.8 53.7 25.9 77.7 31.6V138.8C265.8 108.5 250 71.5 248.6 28c-.4-11.3-7.5-21.5-18.4-24.4c-7.6-2-15.8-.2-21 5.8c-13.3 15.4-32.7 44.6-48.4 87.2zM320 144v30.6l0 0v1.3l0 0 0 32.1c-60.8-5.1-185-43.8-219.3-157.2C97.4 40 87.9 32 76.6 32c-7.9 0-15.3 3.9-18.8 11C46.8 65.9 32 112.1 32 176c0 116.9 80.1 180.5 118.4 202.8L11.8 416.6C6.7 418 2.6 421.8 .9 426.8s-.8 10.6 2.3 14.8C21.7 466.2 77.3 512 160 512c3.6 0 7.2-1.2 10-3.5L245.6 448H320c88.4 0 160-71.6 160-160V128l29.9-44.9c1.3-2 2.1-4.4 2.1-6.8c0-6.8-5.5-12.3-12.3-12.3H400c-44.2 0-80 35.8-80 80zm80-16a16 16 0 1 1 0 32 16 16 0 1 1 0-32z',
+        'fa-house': 'M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z',
+        'fa-pills': 'M112 96c-26.5 0-48 21.5-48 48V256h96V144c0-26.5-21.5-48-48-48zM0 144C0 82.1 50.1 32 112 32s112 50.1 112 112V368c0 61.9-50.1 112-112 112S0 429.9 0 368V144zM554.9 399.4c-7.1 12.3-23.7 13.1-33.8 3.1L333.5 214.9c-10-10-9.3-26.7 3.1-33.8C360 167.7 387.1 160 416 160c88.4 0 160 71.6 160 160c0 28.9-7.7 56-21.1 79.4zm-59.5 59.5C472 472.3 444.9 480 416 480c-88.4 0-160-71.6-160-160c0-28.9 7.7-56 21.1-79.4c7.1-12.3 23.7-13.1 33.8-3.1L498.5 425.1c10 10 9.3 26.7-3.1 33.8z',
+        'fa-hand-holding-heart': 'M163.9 136.9c-29.4-29.8-29.4-78.2 0-108s77-29.8 106.4 0l17.7 18 17.7-18c29.4-29.8 77-29.8 106.4 0s29.4 78.2 0 108L310.5 240.1c-6.2 6.3-14.3 9.4-22.5 9.4s-16.3-3.1-22.5-9.4L163.9 136.9zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5H192 32c-17.7 0-32-14.3-32-32V416c0-17.7 14.3-32 32-32H68.8l44.9-36c22.7-18.2 50.9-28 80-28H272h16 64c17.7 0 32 14.3 32 32s-14.3 32-32 32H288 272c-8.8 0-16 7.2-16 16s7.2 16 16 16H392.6l119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384l0 0-.9 0c.3 0 .6 0 .9 0z',
+        'fa-truck': 'M48 0C21.5 0 0 21.5 0 48V368c0 26.5 21.5 48 48 48H64c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H48zM416 160h50.7L544 237.3V256H416V160zM112 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm368-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z',
+        'fa-box-open': 'M58.9 42.1c3-6.1 9.6-9.6 16.3-8.7L320 64 564.8 33.4c6.7-.8 13.3 2.7 16.3 8.7l41.7 83.4c9 17.9-.6 39.6-19.8 45.1L439.6 217.3c-13.9 4-28.8-1.9-36.2-14.3L320 64 236.6 203c-7.4 12.4-22.3 18.3-36.2 14.3L37.1 170.6c-19.3-5.5-28.8-27.2-19.8-45.1L58.9 42.1zM321.1 128l54.9 91.4c14.9 24.8 44.6 36.6 72.5 28.6L576 211.6v167c0 22-15 41.2-36.4 46.6l-204.1 51c-10.2 2.6-20.9 2.6-31 0l-204.1-51C79 419.7 64 400.5 64 378.5v-167L191.6 248c27.8 8 57.6-3.8 72.5-28.6L318.9 128h2.2z',
+        'fa-truck-medical': 'M0 48C0 21.5 21.5 0 48 0H368c26.5 0 48 21.5 48 48V96h50.7c17 0 33.3 6.7 45.3 18.7L589.3 192c12 12 18.7 28.3 18.7 45.3V256v32 64c17.7 0 32 14.3 32 32s-14.3 32-32 32H576c0 53-43 96-96 96s-96-43-96-96H256c0 53-43 96-96 96s-96-43-96-96H48c-26.5 0-48-21.5-48-48V48zM416 256H544V237.3L466.7 160H416v96zM160 464a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm368-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM176 80v48l-48 0c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h48v48c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V192h48c8.8 0 16-7.2 16-16V144c0-8.8-7.2-16-16-16H240V80c0-8.8-7.2-16-16-16H192c-8.8 0-16 7.2-16 16z',
+        'fa-car-side': 'M171.3 96H224v96H111.3l30.4-75.9C146.5 104 158.2 96 171.3 96zM272 192V96h81.2c9.7 0 18.9 4.4 25 12l67.2 84H272zm256.2 1L428.2 68c-18.2-22.8-45.8-36-75-36H171.3c-39.3 0-74.6 23.9-89.1 60.3L40.6 196.4C16.8 205.8 0 228.9 0 256V368c0 17.7 14.3 32 32 32H65.3c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80H385.3c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80H608c17.7 0 32-14.3 32-32V320c0-65.2-48.8-119-111.8-127zM434.7 368a48 48 0 1 1 90.5 32 48 48 0 1 1 -90.5-32zM160 336a48 48 0 1 1 0 96 48 48 0 1 1 0-96z',
+        'fa-bandage': 'M480 416h96c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H480V416zM448 96H192V416H448V96zM64 96C28.7 96 0 124.7 0 160V352c0 35.3 28.7 64 64 64h96V96H64zM248 208a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm120-24a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM248 304a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm120-24a24 24 0 1 1 0 48 24 24 0 1 1 0-48z',
+        'fa-ban': 'M367.2 412.5L99.5 144.8C77.1 176.1 64 214.5 64 256c0 106 86 192 192 192c41.5 0 79.9-13.1 111.2-35.5zm45.3-45.3C434.9 335.9 448 297.5 448 256c0-106-86-192-192-192c-41.5 0-79.9 13.1-111.2 35.5L412.5 367.2zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z',
+        'fa-bone': 'M153.7 144.8c6.9 16.3 20.6 31.2 38.3 31.2H384c17.7 0 31.4-14.9 38.3-31.2C434.4 116.1 462.9 96 496 96c44.2 0 80 35.8 80 80c0 30.4-17 56.9-42 70.4c-3.6 1.9-6 5.5-6 9.6s2.4 7.7 6 9.6c25 13.5 42 40 42 70.4c0 44.2-35.8 80-80 80c-33.1 0-61.6-20.1-73.7-48.8C415.4 350.9 401.7 336 384 336H192c-17.7 0-31.4 14.9-38.3 31.2C141.6 395.9 113.1 416 80 416c-44.2 0-80-35.8-80-80c0-30.4 17-56.9 42-70.4c3.6-1.9 6-5.5 6-9.6s-2.4-7.7-6-9.6C17 232.9 0 206.4 0 176c0-44.2 35.8-80 80-80c33.1 0 61.6 20.1 73.7 48.8z',
+        'fa-baby-bottle': 'M96 0C82.7 0 72 10.7 72 24s10.7 24 24 24c4.4 0 8 3.6 8 8v64.9c0 12.2-7.2 23.1-17.2 30.1C53.7 174.1 32 212.5 32 256v192c0 35.3 28.7 64 64 64h128c35.3 0 64-28.7 64-64V256c0-43.5-21.7-81.9-54.8-105c-10-7-17.2-17.9-17.2-30.1V56c0-4.4 3.6-8 8-8c13.3 0 24-10.7 24-24s-10.7-24-24-24h-8 0 0L104 0h0 0L96 0zm64 382c-26.5 0-48-20.1-48-45c0-16.8 22.1-48.1 36.3-66.4c6-7.8 17.5-7.8 23.5 0C185.9 288.9 208 320.2 208 337c0 24.9-21.5 45-48 45z',
+        'fa-hand-holding-dollar': 'M312 24V34.5c6.4 1.2 12.6 2.7 18.2 4.2c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17c-10.9-2.9-21.1-4.9-30.2-5c-7.3-.1-14.7 1.7-19.4 4.4c-2.1 1.3-3.1 2.4-3.5 3c-.3 .5-.7 1.2-.7 2.8c0 .3 0 .5 0 .6c.2 .2 .9 1.2 3.3 2.6c5.8 3.5 14.4 6.2 27.4 10.1l.9 .3c11.1 3.3 25.9 7.8 37.9 15.3c13.7 8.6 26.1 22.9 26.4 44.9c.3 22.5-11.4 38.9-26.7 48.5c-6.7 4.1-13.9 7-21.3 8.8V232c0 13.3-10.7 24-24 24s-24-10.7-24-24V220.6c-9.5-2.3-18.2-5.3-25.6-7.8c-2.1-.7-4.1-1.4-6-2c-12.6-4.2-19.4-17.8-15.2-30.4s17.8-19.4 30.4-15.2c2.6 .9 5 1.7 7.3 2.5c13.6 4.6 23.4 7.9 33.9 8.3c8 .3 15.1-1.6 19.2-4.1c1.9-1.2 2.8-2.2 3.2-2.9c.4-.6 .9-1.8 .8-4.1l0-.2c0-1 0-2.1-4-4.6c-5.7-3.6-14.3-6.4-27.1-10.3l-1.9-.6c-10.8-3.2-25-7.5-36.4-14.4c-13.5-8.1-26.5-22-26.6-44.1c-.1-22.9 12.9-38.6 27.7-47.4c6.4-3.8 13.3-6.4 20.2-8.2V24c0-13.3 10.7-24 24-24s24 10.7 24 24zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5H192 32c-17.7 0-32-14.3-32-32V416c0-17.7 14.3-32 32-32H68.8l44.9-36c22.7-18.2 50.9-28 80-28H272h16 64c17.7 0 32 14.3 32 32s-14.3 32-32 32H288 272c-8.8 0-16 7.2-16 16s7.2 16 16 16H392.6l119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384l0 0-.9 0c.3 0 .6 0 .9 0z',
+    };
+
     function actualizarEstado() {
-        el._iconosCache = null;
         var opt = el.estado.options[el.estado.selectedIndex];
         var color = opt.getAttribute('data-color');
         var textoColor = opt.getAttribute('data-texto');
@@ -128,7 +159,10 @@
         var nombre = el.nombre.value.trim();
 
         el.plantillaHeader.style.color = textoColor;
-        el.plantillaIcono.className = 'fas ' + icono;
+        var iconPath = SVG_ICON_MAP[icono];
+        if (iconPath && el.plantillaIcono) {
+            el.plantillaIcono.innerHTML = '<path d="' + iconPath + '"/>';
+        }
 
         if (nombre && headerNombreMap[estadoKey]) {
             el.plantillaTitulo.textContent = headerNombreMap[estadoKey] + nombre.toUpperCase() + '!';
@@ -447,7 +481,7 @@
         el.plantillaFotos.innerHTML = '';
 
         if (fotos.length === 0) {
-            el.plantillaFotos.innerHTML = '<div class="wpm-fotos-placeholder"><i class="fas fa-camera"></i><span>Agrega 1-3 fotos</span></div>';
+            el.plantillaFotos.innerHTML = '<div class="wpm-fotos-placeholder"><svg viewBox="0 0 512 512" fill="currentColor" width="1em" height="1em" aria-hidden="true"><path d="M149.1 64.8L138.7 96H64C28.7 96 0 124.7 0 160V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H373.3L362.9 64.8C356.4 45.2 338.1 32 317.4 32H194.6c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg><span>Agrega 1-3 fotos</span></div>';
             return;
         }
 
@@ -646,6 +680,10 @@
         actualizarFotosPrevisualizacion();
         actualizarTexto();
     }
+
+    /* ============================================
+       Formulario — Datos, texto, validación
+       ============================================ */
 
     function obtenerDatosForm() {
         var opt = el.estado.options[el.estado.selectedIndex];
@@ -907,6 +945,10 @@
         actualizarTodo();
     }
 
+    /* ============================================
+       Eventos — Inputs del formulario
+       ============================================ */
+
     el.fotosInput.addEventListener('change', function() {
         var disponibles = 3 - fotos.length;
         if (disponibles <= 0) return;
@@ -974,43 +1016,7 @@
         }, timems || 2000);
     }
 
-    function obtenerIconosBlancosCss(ns) {
-        if (el._iconosCache && el._iconosCache.ns === ns) {
-            return el._iconosCache.css;
-        }
-        var css = '';
-        var icons = el.cartel.querySelectorAll('.fas, .fab');
-        var seen = {};
-        for (var i = 0; i < icons.length; i++) {
-            var icon = icons[i];
-            var cls = '';
-            for (var j = 0; j < icon.classList.length; j++) {
-                var c = icon.classList[j];
-                if (c === 'fas' || c === 'fab' || c === 'fa-spin' || c === 'fa-spin-fast' || seen[c]) continue;
-                cls = c;
-                seen[c] = true;
-                break;
-            }
-            if (!cls) continue;
-            var before = window.getComputedStyle(icon, '::before');
-            var bg = before.getPropertyValue('background-image');
-            if (!bg || bg === 'none') continue;
-            var match = bg.match(/data:image\/svg\+xml,(.+?)(["'])?\)/);
-            if (!match) continue;
-            var svgEncoded = match[1];
-            var svgDecoded;
-            try { svgDecoded = decodeURIComponent(svgEncoded); } catch(e) { continue; }
-            if (svgDecoded.indexOf('fill=') === -1) {
-                svgDecoded = svgDecoded.replace('<svg ', '<svg fill="white" ');
-            }
-            var svgReEncoded;
-            try { svgReEncoded = encodeURIComponent(svgDecoded); } catch(e) { continue; }
-            css += '.' + ns + ' .' + cls + ':before{background-image:url("data:image/svg+xml,' + svgReEncoded + '")!important}';
-        }
-        el._iconosCache = { ns: ns, css: css };
-        return css;
-        return css;
-    }
+
 
     function ocultarControlesDescarga() {
         el.cartel.classList.add('wpm-capturando');
@@ -1026,21 +1032,19 @@
                 var node = el.cartel;
 
                 var ns = 'wpm-dl-' + Date.now();
-                var iconWhiteCss = obtenerIconosBlancosCss(ns);
                 var styleFix = document.createElement('style');
                 styleFix.id = 'wpm-fix-descarga';
                 styleFix.textContent =
                     '.' + ns + ' #wpm-plantilla-header{padding:14px 22px!important;min-height:60px!important}' +
                     '.' + ns + ' #wpm-plantilla-titulo,.' + ns + ' #wpm-plantilla-nombre{font-size:18px!important}' +
                     '.' + ns + ' .wpm-dato{font-size:14px!important;padding:8px 12px!important}' +
-                    '.' + ns + ' .wpm-dato i{font-size:16px!important;width:20px!important}' +
+                    '.' + ns + ' .wpm-dato svg{font-size:16px!important;width:20px!important}' +
                     '.' + ns + ' .wpm-plantilla-datos{padding:16px 16px 12px!important;font-size:13px!important}' +
-                    '.' + ns + ' .wpm-plantilla-header-left i{font-size:30px!important}' +
+                    '.' + ns + ' .wpm-plantilla-header-left svg{font-size:30px!important}' +
                     '.' + ns + ' .wpm-datos-grid{gap:8px!important}' +
                     '.' + ns + ' .wpm-plantilla-datos-footer{font-size:12px!important;padding-top:8px!important}' +
                     '.' + ns + ' .wpm-dato-fecha{font-size:13px!important;height:28px!important;padding:0 20px!important}' +
                     '.' + ns + ' .wpm-dato-sanitario{font-size:13px!important;padding:8px 12px!important}' +
-                    iconWhiteCss +
                     '.' + ns + ' .wpm-dato-sanitario{flex-wrap:nowrap!important}';
                 document.body.appendChild(styleFix);
                 
@@ -1088,6 +1092,10 @@
             }
         });
     }
+
+    /* ============================================
+       Descarga y Compartir
+       ============================================ */
 
     function limpiarErrores() {
         var fields = document.querySelectorAll('.wpm-field-error');
@@ -1304,7 +1312,6 @@
                 var orig = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
                 btn.classList.add('wpm-btn-copy-success');
-                if (window.cuelumePlay) window.cuelumePlay('success');
                 setTimeout(function() {
                     btn.innerHTML = orig;
                     btn.classList.remove('wpm-btn-copy-success');
@@ -1314,7 +1321,7 @@
     });
 
     /* ============================================
-       Mis Reportes (localStorage)
+       Galería — Mis Reportes (localStorage)
        ============================================ */
 
     var REPORTES_KEY = 'wpm_reportes_bac';
@@ -1480,7 +1487,6 @@
                 var orig = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
                 btn.classList.add('wpm-btn-copy-success');
-                if (window.cuelumePlay) window.cuelumePlay('success');
                 setTimeout(function() {
                     btn.innerHTML = orig;
                     btn.classList.remove('wpm-btn-copy-success');
@@ -1538,6 +1544,10 @@
         var field = e.target.closest('.wpm-field-error');
         if (field) field.classList.remove('wpm-field-error');
     });
+
+    /* ============================================
+       Inicialización
+       ============================================ */
 
     actualizarProvincias();
     actualizarRazas();

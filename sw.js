@@ -16,7 +16,6 @@ var PRECACHE_URLS = [
   '/manifest-light.json',
   '/manifest-dark.json',
   'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
-  'https://cdn.jsdelivr.net/npm/cuelume@0.1.2/+esm',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600;700;800&display=swap',
   'https://cdn.jsdelivr.net/npm/marked/marked.min.js',
