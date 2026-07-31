@@ -1212,6 +1212,77 @@ html {
     align-content: start;
 }
 
+.wpm-reportes-filtros {
+    padding: 14px 24px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.wpm-reportes-filtro-busqueda {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.wpm-reportes-filtro-busqueda i {
+    position: absolute;
+    left: 12px;
+    color: #999;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.wpm-reportes-filtro-busqueda input {
+    width: 100%;
+    padding: 9px 12px 9px 34px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #f8f8f8;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    box-sizing: border-box;
+}
+
+.wpm-reportes-filtro-busqueda input:focus {
+    border-color: #e74c3c;
+    background: #fff;
+}
+
+.wpm-reportes-filtros-selects {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.wpm-reportes-filtros-selects select {
+    padding: 8px 8px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #f8f8f8;
+    color: #333;
+    outline: none;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.wpm-reportes-filtros-selects select:focus {
+    border-color: #e74c3c;
+}
+
+@media (max-width: 480px) {
+    .wpm-reportes-filtros-selects {
+        grid-template-columns: 1fr;
+    }
+}
+
 .wpm-reportes-empty {
     grid-column: 1 / -1;
     display: flex;
@@ -1740,6 +1811,23 @@ html.wpm-dark .wpm-reportes-header,
         border-bottom-color: #333;
     }
 
+html.wpm-dark .wpm-reportes-filtros{
+        border-bottom-color: #333;
+    }
+
+html.wpm-dark .wpm-reportes-filtro-busqueda input,
+    html.wpm-dark .wpm-reportes-filtros-selects select{
+        background: #242424;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+html.wpm-dark .wpm-reportes-filtro-busqueda input:focus,
+    html.wpm-dark .wpm-reportes-filtros-selects select:focus{
+        border-color: #e74c3c;
+        background: #2a2a2a;
+    }
+
 html.wpm-dark .wpm-reportes-header h2,
     html.wpm-dark .wpm-reportes-detail-header h2{
         color: #e0e0e0;
@@ -2216,6 +2304,39 @@ html.wpm-dark .wpm-terminos-body a{
     font-weight: 500;
     color: #e74c3c;
     line-height: 1.4;
+}
+
+.wpm-skip-link {
+    position: absolute;
+    top: -48px;
+    left: 16px;
+    z-index: 9999;
+    padding: 10px 16px;
+    background: #e74c3c;
+    color: #fff;
+    border-radius: 0 0 8px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.wpm-skip-link:focus {
+    top: 0;
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+.wpm-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .wpm-generator-wrapper .wpm-draft-banner {

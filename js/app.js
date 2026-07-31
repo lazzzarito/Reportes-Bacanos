@@ -74,6 +74,10 @@
         reportesPanel: document.getElementById('wpm-reportes-panel'),
         reportesGrid: document.getElementById('wpm-reportes-grid'),
         reportesClose: document.getElementById('wpm-reportes-close'),
+        reportesBusqueda: document.getElementById('wpm-reportes-busqueda'),
+        reportesFiltroTipo: document.getElementById('wpm-reportes-filtro-tipo'),
+        reportesFiltroProvincia: document.getElementById('wpm-reportes-filtro-provincia'),
+        reportesFiltroFecha: document.getElementById('wpm-reportes-filtro-fecha'),
         detailOverlay: document.getElementById('wpm-reportes-detail-overlay'),
         detailPanel: document.getElementById('wpm-reportes-detail-panel'),
         detailTitle: document.getElementById('wpm-reportes-detail-title'),
@@ -89,6 +93,7 @@
         plantillaHeaderLeft: document.querySelector('.wpm-plantilla-header-left'),
         datosPlantilla: document.querySelectorAll('.wpm-dato'),
         cuadrosFoto: document.getElementById('wpm-cuadros-foto'),
+        liveRegion: document.getElementById('wpm-live-region'),
     };
 
     /* ============================================
@@ -454,6 +459,7 @@
                 var del = document.createElement('button');
                 del.className = 'wpm-cuadro-del';
                 del.textContent = '\u00d7';
+                del.setAttribute('aria-label', 'Eliminar foto ' + (ci + 1));
                 del.onclick = (function(idx) {
                     return function(e) { e.stopPropagation(); eliminarFoto(idx); };
                 })(ci);
@@ -463,8 +469,17 @@
                 cuadro.className = 'wpm-cuadro-foto';
                 cuadro.setAttribute('data-idx', ci);
                 cuadro.setAttribute('for', 'wpm-fotos');
+                cuadro.setAttribute('tabindex', '0');
+                cuadro.setAttribute('role', 'button');
+                cuadro.setAttribute('aria-label', 'Agregar foto ' + (ci + 1));
                 cuadro.addEventListener('click', function() {
                     el.fotosInput.value = '';
+                });
+                cuadro.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        el.fotosInput.click();
+                    }
                 });
                 var icon = document.createElement('i');
                 icon.className = 'fas fa-plus';
@@ -526,6 +541,7 @@
             var zoomInBtn = document.createElement('button');
             zoomInBtn.innerHTML = '+';
             zoomInBtn.title = 'Acercar';
+            zoomInBtn.setAttribute('aria-label', 'Acercar foto ' + (j + 1));
             zoomInBtn.onclick = function(fd, elBg) {
                 return function() {
                     fd.scale = Math.min(3, fd.scale + 0.2);
@@ -536,6 +552,7 @@
             var zoomOutBtn = document.createElement('button');
             zoomOutBtn.innerHTML = '\u2212';
             zoomOutBtn.title = 'Alejar';
+            zoomOutBtn.setAttribute('aria-label', 'Alejar foto ' + (j + 1));
             zoomOutBtn.onclick = function(fd, elBg) {
                 return function() {
                     fd.scale = Math.max(0.5, fd.scale - 0.2);
@@ -547,6 +564,7 @@
             delBtn.innerHTML = '\u2715';
             delBtn.className = 'wpm-btn-eliminar';
             delBtn.title = 'Eliminar';
+            delBtn.setAttribute('aria-label', 'Eliminar foto ' + (j + 1));
             delBtn.onclick = function(idx) {
                 return function() { eliminarFoto(idx); };
             }(j);
@@ -1218,8 +1236,14 @@
         return /^\+?\d[\d\s\-()]{5,}$/.test(v);
     }
 
+    function anunciarLive(texto) {
+        if (el.liveRegion) el.liveRegion.textContent = texto;
+    }
+
     function limpiarErrorCampo(field) {
         if (!field) return;
+        var input = field.querySelector('input, select, textarea');
+        if (input) input.removeAttribute('aria-describedby');
         field.classList.remove('wpm-field-error');
         var msg = field.querySelector('.wpm-err-msg');
         if (msg) msg.remove();
@@ -1229,20 +1253,29 @@
         var fields = document.querySelectorAll('.wpm-field-error');
         for (var i = 0; i < fields.length; i++) {
             fields[i].classList.remove('wpm-field-error');
+            var input = fields[i].querySelector('input, select, textarea');
+            if (input) input.removeAttribute('aria-describedby');
         }
         var msgs = document.querySelectorAll('.wpm-err-msg');
         for (var j = 0; j < msgs.length; j++) {
             msgs[j].remove();
         }
+        anunciarLive('');
     }
 
-    function agregarMensajeError(parent, texto) {
+    var errorMsgCounter = 0;
+
+    function agregarMensajeError(parent, texto, inputEl) {
         if (!parent) return;
         parent.classList.add('wpm-field-error');
         var p = document.createElement('p');
+        errorMsgCounter++;
         p.className = 'wpm-err-msg';
+        p.id = 'wpm-err-' + errorMsgCounter;
         p.textContent = texto;
         parent.appendChild(p);
+        if (inputEl) inputEl.setAttribute('aria-describedby', p.id);
+        anunciarLive(texto);
     }
 
     function resaltarErrores() {
@@ -1261,7 +1294,7 @@
             var val = r.el ? (r.el.value || '').trim() : '';
             var invalido = !val || (r.key === 'telefono' && !validarTelefono(val));
             if (invalido) {
-                agregarMensajeError(r.parent, ERROR_MESSAGES[r.key]);
+                agregarMensajeError(r.parent, ERROR_MESSAGES[r.key], r.el);
             }
         }
         var fotosField = el.cuadrosFoto ? el.cuadrosFoto.closest('.wpm-field') : null;
@@ -1490,6 +1523,7 @@
             texto: el.textoGenerado.value,
             fecha: new Date().toISOString(),
             nombreArchivo: nombreArchivo,
+            provincia: d.provincia || '',
         };
         reportes.unshift(reporte);
         if (reportes.length > 50) reportes = reportes.slice(0, 50);
@@ -1514,15 +1548,76 @@
         renderReportes();
     }
 
-    function renderReportes() {
+    function poblarSelectsFiltros() {
+        if (!el.reportesFiltroTipo) return;
         var reportes = obtenerReportes();
+        var tipos = [];
+        var provincias = [];
+        for (var i = 0; i < reportes.length; i++) {
+            var r = reportes[i];
+            if (r.estadoKey && tipos.indexOf(r.estadoKey) === -1) tipos.push(r.estadoKey);
+            var p = r.provincia || '\u2014 Sin provincia \u2014';
+            if (provincias.indexOf(p) === -1) provincias.push(p);
+        }
+        var tipoSel = el.reportesFiltroTipo.value;
+        el.reportesFiltroTipo.innerHTML = '<option value="">Todos los tipos</option>';
+        for (var t = 0; t < tipos.length; t++) {
+            var label = tipos[t];
+            for (var k = 0; k < reportes.length; k++) {
+                if (reportes[k].estadoKey === tipos[t]) { label = reportes[k].estadoLabel; break; }
+            }
+            var optT = document.createElement('option');
+            optT.value = tipos[t];
+            optT.textContent = label;
+            el.reportesFiltroTipo.appendChild(optT);
+        }
+        if (tipoSel) el.reportesFiltroTipo.value = tipoSel;
+
+        var provSel = el.reportesFiltroProvincia.value;
+        el.reportesFiltroProvincia.innerHTML = '<option value="">Todas las provincias</option>';
+        for (var p2 = 0; p2 < provincias.length; p2++) {
+            var optP = document.createElement('option');
+            optP.value = provincias[p2];
+            optP.textContent = provincias[p2];
+            el.reportesFiltroProvincia.appendChild(optP);
+        }
+        if (provSel) el.reportesFiltroProvincia.value = provSel;
+    }
+
+    function reportesFiltrados() {
+        var reportes = obtenerReportes();
+        var busqueda = (el.reportesBusqueda ? el.reportesBusqueda.value : '').trim().toLowerCase();
+        var tipo = el.reportesFiltroTipo ? el.reportesFiltroTipo.value : '';
+        var provincia = el.reportesFiltroProvincia ? el.reportesFiltroProvincia.value : '';
+        var fecha = el.reportesFiltroFecha ? el.reportesFiltroFecha.value : '';
+        var corte = 0;
+        if (fecha === 'hoy') corte = 1;
+        else if (fecha) corte = parseInt(fecha, 10);
+        var ahora = Date.now();
+        return reportes.filter(function(r) {
+            if (busqueda && (r.nombre || '').toLowerCase().indexOf(busqueda) === -1) return false;
+            if (tipo && r.estadoKey !== tipo) return false;
+            var rProv = r.provincia || '\u2014 Sin provincia \u2014';
+            if (provincia && rProv !== provincia) return false;
+            if (corte > 0) {
+                var t = new Date(r.fecha).getTime();
+                if (ahora - t > (corte === 1 ? 86400000 : corte * 86400000)) return false;
+            }
+            return true;
+        });
+    }
+
+    function renderReportes() {
+        poblarSelectsFiltros();
+        var reportes = reportesFiltrados();
         var grid = el.reportesGrid;
         if (reportes.length === 0) {
+            var sinResultados = obtenerReportes().length > 0;
             grid.innerHTML =
                 '<div class="wpm-reportes-empty">' +
                     '<i class="fas fa-inbox"></i>' +
-                    '<p>A\u00fan no has creado ning\u00fan reporte.</p>' +
-                    '<p class="wpm-reportes-empty-sub">Los reportes que descargues o compartas se guardar\u00e1n aqu\u00ed.</p>' +
+                    '<p>' + (sinResultados ? 'No hay reportes que coincidan con la b\u00fasqueda.' : 'A\u00fan no has creado ning\u00fan reporte.') + '</p>' +
+                    (sinResultados ? '' : '<p class="wpm-reportes-empty-sub">Los reportes que descargues o compartas se guardar\u00e1n aqu\u00ed.</p>') +
                 '</div>';
             return;
         }
@@ -1531,13 +1626,13 @@
             var r = reportes[i];
             html +=
                 '<div class="wpm-reporte-card" data-id="' + r.id + '">' +
-                    '<img class="wpm-reporte-card-img" src="' + r.dataUrl + '" alt="' + r.nombre + '" loading="lazy">' +
+                    '<img class="wpm-reporte-card-img" src="' + r.dataUrl + '" alt="Foto de ' + r.nombre + '" loading="lazy">' +
                     '<div class="wpm-reporte-card-body">' +
                         '<div class="wpm-reporte-card-info">' +
                             '<div class="wpm-reporte-card-nombre">' + r.nombre + '</div>' +
                             '<div class="wpm-reporte-card-tipo">' + r.estadoLabel + ' \u2022 ' + new Date(r.fecha).toLocaleDateString() + '</div>' +
                         '</div>' +
-                        '<button class="wpm-reporte-card-ver" data-id="' + r.id + '" title="Ver reporte"><i class="fas fa-eye"></i></button>' +
+                        '<button class="wpm-reporte-card-ver" data-id="' + r.id + '" title="Ver reporte" aria-label="Ver reporte de ' + r.nombre + '"><i class="fas fa-eye"></i></button>' +
                     '</div>' +
                 '</div>';
         }
@@ -1560,6 +1655,11 @@
             });
         }
     }
+
+    if (el.reportesBusqueda) el.reportesBusqueda.addEventListener('input', renderReportes);
+    if (el.reportesFiltroTipo) el.reportesFiltroTipo.addEventListener('change', renderReportes);
+    if (el.reportesFiltroProvincia) el.reportesFiltroProvincia.addEventListener('change', renderReportes);
+    if (el.reportesFiltroFecha) el.reportesFiltroFecha.addEventListener('change', renderReportes);
 
     function trapearFocus(overlay) {
         return function(e) {
@@ -1672,6 +1772,12 @@
             else if (embedOverlay && embedOverlay.style.display !== 'none' && embedOverlay.style.display !== '') cerrarModal(embedOverlay);
             else if (infoOverlay && infoOverlay.style.display !== 'none' && infoOverlay.style.display !== '') cerrarModal(infoOverlay);
             else if (terminosOverlay && terminosOverlay.style.display !== 'none' && terminosOverlay.style.display !== '') cerrarModal(terminosOverlay);
+        }
+        if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+            e.preventDefault();
+            if (el.btnDescargar && el.btnDescargar.disabled !== true) {
+                el.btnDescargar.click();
+            }
         }
     });
 
@@ -1839,6 +1945,12 @@
     /* ============================================
        Inicialización
        ============================================ */
+
+    var tooltips = document.querySelectorAll('.wpm-tooltip');
+    for (var ti = 0; ti < tooltips.length; ti++) {
+        var tip = tooltips[ti].getAttribute('data-tooltip');
+        if (tip) tooltips[ti].setAttribute('aria-label', 'Ayuda: ' + tip);
+    }
 
     actualizarProvincias();
     actualizarRazas();

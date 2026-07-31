@@ -109,6 +109,8 @@
 </head>
 
 <body>
+    <a class="wpm-skip-link" href="#wpm-contenido">Saltar al contenido</a>
+    <div id="wpm-live-region" class="wpm-visually-hidden" aria-live="polite"></div>
     <div class="bac-preloader" id="bac-preloader">
         <img src="img/icon.webp" alt="BAC" class="bac-preloader-logo" width="80" height="80">
     </div>
@@ -127,13 +129,13 @@
                     <i class="fas fa-desktop"></i>
                 </button>
                 <a href="https://instagram.com/bac_org" target="_blank" rel="noopener noreferrer"
-                    class="bac-header-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    class="bac-header-icon" title="Instagram" aria-label="Instagram de BAC"><i class="fab fa-instagram"></i></a>
                 <a href="https://facebook.com/bacuba.org" target="_blank" rel="noopener noreferrer"
-                    class="bac-header-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    class="bac-header-icon" title="Facebook" aria-label="Facebook de BAC"><i class="fab fa-facebook-f"></i></a>
                 <a href="https://wa.me/34607056994" target="_blank" rel="noopener noreferrer" class="bac-header-icon"
-                    title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    title="WhatsApp" aria-label="WhatsApp de BAC"><i class="fab fa-whatsapp"></i></a>
                 <a href="https://twitter.com/bac_org" target="_blank" rel="noopener noreferrer" class="bac-header-icon"
-                    title="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    title="Twitter" aria-label="Twitter de BAC"><i class="fab fa-x-twitter"></i></a>
                 <a href="https://bacuba.org/home/donate" target="_blank" rel="noopener noreferrer"
                     class="bac-btn-donar"><i class="fas fa-heart"></i> <span>Donar</span></a>
             </nav>
@@ -148,7 +150,7 @@
             class="bac-hero-link"><strong>Chat de
                 Reportes</strong></a>.
     </p>
-    <div class="wpm-generator-wrapper">
+    <div class="wpm-generator-wrapper" id="wpm-contenido">
         <div class="wpm-layout">
             <div class="wpm-form-panel">
                 <h2 class="wpm-titulo-form"><i class="fas fa-pen"></i> Nuevo Reporte</h2>
@@ -375,7 +377,7 @@
 
             <div class="wpm-preview-panel">
                 <div class="wpm-titulo-preview"><i class="fas fa-eye"></i> Vista Previa</div>
-                <div class="wpm-plantilla-contenedor" id="wpm-plantilla-contenedor">
+                <div class="wpm-plantilla-contenedor" id="wpm-plantilla-contenedor" aria-live="polite">
                     <div class="wpm-plantilla-scale" id="wpm-plantilla-scale">
                         <div class="wpm-plantilla" id="wpm-plantilla">
                             <div class="wpm-plantilla-header" id="wpm-plantilla-header" style="color:#fff">
@@ -440,7 +442,7 @@
                     <label><i class="fas fa-align-left"></i> Texto para publicar</label>
                     <div class="wpm-texto-gen-wrapper">
                         <textarea id="wpm-texto-generado" class="wpm-textarea-gen" rows="8" readonly></textarea>
-                        <button class="wpm-btn-copy-text" id="wpm-btn-copiar-texto" title="Copiar texto" data-cuelume-press>
+                        <button class="wpm-btn-copy-text" id="wpm-btn-copiar-texto" title="Copiar texto" aria-label="Copiar texto" data-cuelume-press>
                             <i class="fas fa-copy"></i> Copiar
                         </button>
                     </div>
@@ -476,9 +478,29 @@
         <div class="wpm-reportes-panel" id="wpm-reportes-panel">
             <div class="wpm-reportes-header">
                 <h2><i class="fas fa-clipboard-list"></i> Mis Reportes</h2>
-                <button class="wpm-reportes-close" id="wpm-reportes-close" title="Cerrar" data-cuelume-press>
+                <button class="wpm-reportes-close" id="wpm-reportes-close" title="Cerrar" aria-label="Cerrar" data-cuelume-press>
                     <i class="fas fa-times"></i>
                 </button>
+            </div>
+            <div class="wpm-reportes-filtros" id="wpm-reportes-filtros">
+                <div class="wpm-reportes-filtro-busqueda">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="wpm-reportes-busqueda" placeholder="Buscar por nombre..." aria-label="Buscar reporte por nombre del animal">
+                </div>
+                <div class="wpm-reportes-filtros-selects">
+                    <select id="wpm-reportes-filtro-tipo" aria-label="Filtrar por tipo de reporte">
+                        <option value="">Todos los tipos</option>
+                    </select>
+                    <select id="wpm-reportes-filtro-provincia" aria-label="Filtrar por provincia">
+                        <option value="">Todas las provincias</option>
+                    </select>
+                    <select id="wpm-reportes-filtro-fecha" aria-label="Filtrar por fecha">
+                        <option value="">Cualquier fecha</option>
+                        <option value="hoy">Hoy</option>
+                        <option value="7">Últimos 7 días</option>
+                        <option value="30">Últimos 30 días</option>
+                    </select>
+                </div>
             </div>
             <div class="wpm-reportes-grid" id="wpm-reportes-grid">
                 <div class="wpm-reportes-empty">
@@ -495,7 +517,7 @@
         <div class="wpm-reportes-detail-panel" id="wpm-reportes-detail-panel">
             <div class="wpm-reportes-detail-header">
                 <h2 id="wpm-reportes-detail-title">Reporte</h2>
-                <button class="wpm-reportes-close" id="wpm-reportes-detail-close" title="Cerrar" data-cuelume-press>
+                <button class="wpm-reportes-close" id="wpm-reportes-detail-close" title="Cerrar" aria-label="Cerrar" data-cuelume-press>
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -514,7 +536,7 @@
                 </div>
                 <div class="wpm-texto-gen-wrapper">
                     <textarea id="wpm-reportes-detail-texto" class="wpm-textarea-gen" rows="6" readonly></textarea>
-                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-detail-texto" title="Copiar texto" data-cuelume-press>
+                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-detail-texto" title="Copiar texto" aria-label="Copiar texto" data-cuelume-press>
                         <i class="fas fa-copy"></i> Copiar
                     </button>
                 </div>
@@ -530,7 +552,7 @@
         <div class="wpm-reportes-panel" id="wpm-embed-panel">
             <div class="wpm-reportes-header">
                 <h2><i class="fas fa-code"></i> Úsalo en tu página web</h2>
-                <button class="wpm-reportes-close" id="wpm-embed-close" title="Cerrar" data-cuelume-press>
+                <button class="wpm-reportes-close" id="wpm-embed-close" title="Cerrar" aria-label="Cerrar" data-cuelume-press>
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -542,7 +564,7 @@
                 </div>
                 <div class="wpm-texto-gen-wrapper">
                     <textarea id="wpm-embed-code" class="wpm-textarea-gen" rows="4" readonly></textarea>
-                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-embed" title="Copiar código" data-cuelume-press>
+                    <button class="wpm-btn-copy-text" id="wpm-btn-copiar-embed" title="Copiar código" aria-label="Copiar código" data-cuelume-press>
                         <i class="fas fa-copy"></i> Copiar
                     </button>
                 </div>
@@ -555,7 +577,7 @@
         <div class="wpm-reportes-panel" id="wpm-info-panel">
             <div class="wpm-reportes-header">
                 <h2><i class="fas fa-info-circle"></i> Información</h2>
-                <button class="wpm-reportes-close" id="wpm-info-close" title="Cerrar" data-cuelume-press>
+                <button class="wpm-reportes-close" id="wpm-info-close" title="Cerrar" aria-label="Cerrar" data-cuelume-press>
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -573,7 +595,7 @@
         <div class="wpm-reportes-panel" id="wpm-terminos-panel">
             <div class="wpm-reportes-header">
                 <h2><i class="fas fa-file-contract"></i> Términos y Condiciones</h2>
-                <button class="wpm-reportes-close" id="wpm-terminos-close" title="Cerrar" data-cuelume-press>
+                <button class="wpm-reportes-close" id="wpm-terminos-close" title="Cerrar" aria-label="Cerrar" data-cuelume-press>
                     <i class="fas fa-times"></i>
                 </button>
             </div>
