@@ -17,7 +17,10 @@
     <link rel="canonical" href="https://reportesbacanos.vercel.app/">
     <script>
         (function() {
-            var isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+            var pref = 'system';
+            try { pref = localStorage.getItem('wpm_theme') || 'system'; } catch (e) {}
+            var isDark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+            if (isDark) document.documentElement.classList.add('wpm-dark');
             var themeColor = document.createElement('meta');
             themeColor.name = 'theme-color';
             themeColor.content = isDark ? '#121212' : '#e74c3c';
@@ -119,6 +122,10 @@
                 </a>
             </div>
             <nav class="bac-header-right">
+                <button id="wpm-btn-tema" class="bac-header-icon bac-header-icon-btn" type="button"
+                    aria-label="Tema del sistema" title="Tema del sistema (haz clic para cambiar)" data-cuelume-press>
+                    <i class="fas fa-desktop"></i>
+                </button>
                 <a href="https://instagram.com/bac_org" target="_blank" rel="noopener noreferrer"
                     class="bac-header-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="https://facebook.com/bacuba.org" target="_blank" rel="noopener noreferrer"
@@ -145,6 +152,17 @@
         <div class="wpm-layout">
             <div class="wpm-form-panel">
                 <h2 class="wpm-titulo-form"><i class="fas fa-pen"></i> Nuevo Reporte</h2>
+
+                <div class="wpm-draft-banner" id="wpm-draft-banner" style="display:none">
+                    <div class="wpm-draft-banner-text">
+                        <p><i class="fas fa-save"></i> <strong>Hay un borrador guardado.</strong> ¿Quieres continuar donde lo dejaste?</p>
+                        <p class="wpm-draft-banner-sub" id="wpm-draft-banner-fotos" style="display:none">Las fotos no se guardan; deberás volver a subirlas.</p>
+                    </div>
+                    <div class="wpm-draft-banner-acciones">
+                        <button class="wpm-btn-draft wpm-btn-draft-continuar" id="wpm-btn-draft-continuar" type="button" data-cuelume-press>Continuar</button>
+                        <button class="wpm-btn-draft wpm-btn-draft-descartar" id="wpm-btn-draft-descartar" type="button" data-cuelume-press>Descartar</button>
+                    </div>
+                </div>
 
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
@@ -199,13 +217,17 @@
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-paw"></i> Nombre del animalito <span
-                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
-                        <input type="text" id="wpm-nombre" class="wpm-input" placeholder="Ej: Max, Luna, etc.">
+                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span><span
+                                class="wpm-tooltip" tabindex="0" role="button"
+                                data-tooltip="El nombre del animal, tal como lo conoces. Ej: Max, Luna, Copito">?</span></label>
+                        <input type="text" id="wpm-nombre" class="wpm-input" placeholder="Ej: Max, Luna, Copito">
                     </div>
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-calendar"></i> Edad aproximada <span
-                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
-                        <input type="text" id="wpm-edad" class="wpm-input" placeholder="Ej: 2 años, 3 meses">
+                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span><span
+                                class="wpm-tooltip" tabindex="0" role="button"
+                                data-tooltip="Escribe la edad aproximada del animal. Ej: 2 años, 6 meses, 1 semana">?</span></label>
+                        <input type="text" id="wpm-edad" class="wpm-input" placeholder="Ej: 2 años, 6 meses, 1 semana">
                     </div>
                 </div>
 
@@ -240,7 +262,9 @@
 
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
-                        <label><i class="fas fa-ruler"></i> Raza <span class="wpm-opcional">(opcional)</span></label>
+                        <label><i class="fas fa-ruler"></i> Raza <span class="wpm-opcional">(opcional)</span><span
+                                class="wpm-tooltip" tabindex="0" role="button"
+                                data-tooltip="Selecciona la raza si la conoces, o elige 'Otra' para escribirla">?</span></label>
                         <select id="wpm-raza" class="wpm-select">
                             <option value="">No especifica</option>
                         </select>
@@ -261,7 +285,9 @@
 
                 <div class="wpm-field" id="wpm-field-sanitario">
                     <label><i class="fas fa-check-circle"></i> Estado / Condición <span
-                            class="wpm-opcional">(opcional)</span></label>
+                            class="wpm-opcional">(opcional)</span><span
+                            class="wpm-tooltip" tabindex="0" role="button"
+                            data-tooltip="Marca las condiciones de salud o identificación que apliquen">?</span></label>
                     <div class="wpm-checkbox-group" id="wpm-estado-sanitario">
                         <label class="wpm-checkbox-label" id="wpm-label-san1">
                             <input type="checkbox" id="wpm-san1" value="">
@@ -280,14 +306,18 @@
 
                 <div class="wpm-field">
                     <label><i class="fas fa-info-circle"></i> Señas particulares <span
-                            class="wpm-opcional">(opcional)</span></label>
+                            class="wpm-opcional">(opcional)</span><span
+                            class="wpm-tooltip" tabindex="0" role="button"
+                            data-tooltip="Describe marcas, manchas, collares o características únicas que ayuden a identificarlo">?</span></label>
                     <textarea id="wpm-senias" class="wpm-textarea" rows="2"
-                        placeholder="Ej: Mancha blanca en el pecho, collar rojo"></textarea>
+                        placeholder="Ej: mancha blanca en el ojo izquierdo, collar rojo"></textarea>
                 </div>
 
                 <div class="wpm-field" id="wpm-field-ultima-vez">
                     <label><i class="fas fa-clock"></i> Última vez visto <span
-                            class="wpm-opcional">(opcional)</span></label>
+                            class="wpm-opcional">(opcional)</span><span
+                            class="wpm-tooltip" tabindex="0" role="button"
+                            data-tooltip="Cuándo y dónde lo viste por última vez. Ej: hace 3 días, ayer a la tarde">?</span></label>
                     <input type="text" id="wpm-ultima-vez" class="wpm-input"
                         placeholder="Ej: Hace 3 días, ayer a la tarde">
                 </div>
@@ -318,12 +348,14 @@
                 <div class="wpm-field-row">
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-phone"></i> Teléfono de contacto <span
-                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span></label>
+                                class="wpm-obligatorio">* <span class="wpm-requerido-texto">(Requerido)</span></span><span
+                                class="wpm-tooltip" tabindex="0" role="button"
+                                data-tooltip="Un número donde puedan contactarte. Ej: +53 5 1234567">?</span></label>
                         <input type="tel" id="wpm-telefono" class="wpm-input" placeholder="Ej: +53 5X XXX XXXX">
                     </div>
                     <div class="wpm-field wpm-field-half">
                         <label><i class="fas fa-user"></i> Tutor/a <span class="wpm-opcional">(opcional)</span></label>
-                        <input type="text" id="wpm-tutor" class="wpm-input" placeholder="Nombre del tutor">
+                        <input type="text" id="wpm-tutor" class="wpm-input" placeholder="Ej: María, mamá de Max">
                     </div>
                 </div>
 
@@ -612,139 +644,7 @@
             document.documentElement.classList.add('wpm-embed');
         }
 
-        // Embeber modal
-        (function() {
-            var btnEmbed = document.getElementById('wpm-btn-embed');
-            var embedOverlay = document.getElementById('wpm-embed-overlay');
-            var embedClose = document.getElementById('wpm-embed-close');
-            var embedCode = document.getElementById('wpm-embed-code');
-            var btnCopiarEmbed = document.getElementById('wpm-btn-copiar-embed');
-
-            if (embedCode) {
-                embedCode.value = '<iframe src="https://reportesbacanos.vercel.app/?embed=1" width="100%" height="900" style="border:none;border-radius:12px" title="Reportes Bacanos - Creador de Carteles"></iframe>';
-            }
-
-            function abrirEmbed() {
-                if (embedOverlay) embedOverlay.style.display = 'flex';
-                document.documentElement.style.overflow = 'hidden';
-                document.body.style.overflow = 'hidden';
-            }
-
-            function cerrarEmbed() {
-                if (embedOverlay) embedOverlay.style.display = 'none';
-                document.documentElement.style.overflow = '';
-                document.body.style.overflow = '';
-            }
-
-            if (btnEmbed) btnEmbed.addEventListener('click', function(e) { e.preventDefault(); abrirEmbed(); });
-            if (embedClose) embedClose.addEventListener('click', cerrarEmbed);
-            if (embedOverlay) embedOverlay.addEventListener('click', function(e) {
-                if (e.target === embedOverlay) cerrarEmbed();
-            });
-
-            if (btnCopiarEmbed && embedCode) {
-                btnCopiarEmbed.addEventListener('click', function() {
-                    var texto = embedCode.value;
-                    if (!texto.trim()) return;
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(texto).then(function() {
-                            var orig = btnCopiarEmbed.innerHTML;
-                            btnCopiarEmbed.innerHTML = '<i class="fas fa-check"></i> Copiado';
-                            btnCopiarEmbed.classList.add('wpm-btn-copy-success');
-                            setTimeout(function() {
-                                btnCopiarEmbed.innerHTML = orig;
-                                btnCopiarEmbed.classList.remove('wpm-btn-copy-success');
-                            }, 2000);
-                        });
-                    }
-                });
-            }
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && embedOverlay && embedOverlay.style.display !== 'none' && embedOverlay.style.display !== '') {
-                    cerrarEmbed();
-                }
-            });
-        })();
-
-        // Informacion modal
-        (function() {
-            var btnInfo = document.getElementById('wpm-btn-info');
-            var infoOverlay = document.getElementById('wpm-info-overlay');
-            var infoClose = document.getElementById('wpm-info-close');
-            var infoBody = document.getElementById('wpm-info-body');
-
-            function abrirInfo() {
-                if (infoOverlay) infoOverlay.style.display = 'flex';
-                document.documentElement.style.overflow = 'hidden';
-                document.body.style.overflow = 'hidden';
-                if (infoBody && !infoBody.dataset.cargado) {
-                    infoBody.dataset.cargado = '1';
-                    var md = typeof README_CONTENT !== 'undefined' ? README_CONTENT : '';
-                    if (md) {
-                        if (typeof marked !== 'undefined') {
-                            infoBody.innerHTML = marked.parse(md);
-                        } else {
-                            var script = document.createElement('script');
-                            script.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
-                            script.onload = function() {
-                                infoBody.innerHTML = marked.parse(md);
-                            };
-                            document.body.appendChild(script);
-                        }
-                    } else {
-                        infoBody.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#999"><i class="fas fa-exclamation-triangle" style="font-size:32px"></i><p style="margin-top:12px">No se pudo cargar la información.</p></div>';
-                    }
-                }
-            }
-
-            function cerrarInfo() {
-                if (infoOverlay) infoOverlay.style.display = 'none';
-                document.documentElement.style.overflow = '';
-                document.body.style.overflow = '';
-            }
-
-            if (btnInfo) btnInfo.addEventListener('click', function(e) { e.preventDefault(); abrirInfo(); });
-            if (infoClose) infoClose.addEventListener('click', cerrarInfo);
-            if (infoOverlay) infoOverlay.addEventListener('click', function(e) {
-                if (e.target === infoOverlay) cerrarInfo();
-            });
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && infoOverlay && infoOverlay.style.display !== 'none' && infoOverlay.style.display !== '') {
-                    cerrarInfo();
-                }
-            });
-        })();
-
-        // Terminos y Condiciones modal
-        (function() {
-            var btnTerminos = document.getElementById('wpm-btn-terminos');
-            var terminosOverlay = document.getElementById('wpm-terminos-overlay');
-            var terminosClose = document.getElementById('wpm-terminos-close');
-
-            function abrirTerminos() {
-                if (terminosOverlay) terminosOverlay.style.display = 'flex';
-                document.documentElement.style.overflow = 'hidden';
-                document.body.style.overflow = 'hidden';
-            }
-
-            function cerrarTerminos() {
-                if (terminosOverlay) terminosOverlay.style.display = 'none';
-                document.documentElement.style.overflow = '';
-                document.body.style.overflow = '';
-            }
-
-            if (btnTerminos) btnTerminos.addEventListener('click', function(e) { e.preventDefault(); abrirTerminos(); });
-            if (terminosClose) terminosClose.addEventListener('click', cerrarTerminos);
-            if (terminosOverlay) terminosOverlay.addEventListener('click', function(e) {
-                if (e.target === terminosOverlay) cerrarTerminos();
-            });
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && terminosOverlay && terminosOverlay.style.display !== 'none' && terminosOverlay.style.display !== '') {
-                    cerrarTerminos();
-                }
-            });
-        })();
+        // Los modales Embeber, Información y Términos se manejan en js/app.js
 
         window.addEventListener('load', function () {
             var preloader = document.getElementById('bac-preloader');

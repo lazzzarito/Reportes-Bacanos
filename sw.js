@@ -1,4 +1,4 @@
-var CACHE_NAME = 'reportes-bacanos-v1';
+var CACHE_NAME = 'reportes-bacanos-v2';
 var PRECACHE_URLS = [
   '/',
   '/index.html',

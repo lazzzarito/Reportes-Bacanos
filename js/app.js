@@ -106,6 +106,7 @@
         actualizarTexto();
         actualizarFotosPrevisualizacion();
         actualizarEscala();
+        guardarDraft();
     }
 
     function updateRazaOtroVisibility() {
@@ -679,6 +680,7 @@
         fotos.splice(idx, 1);
         actualizarFotosPrevisualizacion();
         actualizarTexto();
+        guardarDraft();
     }
 
     /* ============================================
@@ -718,6 +720,107 @@
             telefono: el.telefono.value.trim(),
             tutor: el.tutor.value.trim(),
         };
+    }
+
+    /* ============================================
+       Auto-guardado — Borrador (draft recovery)
+       ============================================ */
+
+    var DRAFT_KEY = 'wpm_draft_form';
+    var restaurando = false;
+
+    function obtenerDraft() {
+        try {
+            return JSON.parse(sessionStorage.getItem(DRAFT_KEY)) || null;
+        } catch (e) { return null; }
+    }
+
+    function borrarDraft() {
+        try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    }
+
+    function draftTieneDatos(d) {
+        if (!d) return false;
+        return !!(d.nombre || d.edad || d.sexo || d.especie || d.especieOtro || d.tamano || d.raza || d.razaOtro ||
+                  d.senias || d.ultimaVez || d.provincia || d.municipio || d.direccion || d.telefono || d.tutor ||
+                  d.fecha || d.san1 || d.san2 || d.san3);
+    }
+
+    function guardarDraft() {
+        if (restaurando) return;
+        var d = {
+            estado: el.estado.value,
+            fecha: el.fechaInput.value,
+            nombre: el.nombre.value,
+            edad: el.edad.value,
+            sexo: el.sexo.value,
+            especie: el.especie.value,
+            especieOtro: el.especieOtro.value,
+            raza: el.raza.value,
+            razaOtro: el.razaOtro.value,
+            tamano: el.tamano.value,
+            san1: el.san1.checked,
+            san2: el.san2.checked,
+            san3: el.san3.checked,
+            senias: el.senias.value,
+            ultimaVez: el.ultimaVez.value,
+            provincia: el.provincia.value,
+            municipio: el.municipio.value,
+            direccion: el.direccion.value,
+            telefono: el.telefono.value,
+            tutor: el.tutor.value,
+            conFotos: fotos.length > 0,
+        };
+        if (!draftTieneDatos(d) && fotos.length === 0) return;
+        try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+    }
+
+    function aplicarDraft(d) {
+        if (!d) return;
+        restaurando = true;
+
+        if (d.estado && el.estado.querySelector('option[value="' + d.estado + '"]')) {
+            el.estado.value = d.estado;
+        }
+        actualizarSanitario();
+        actualizarUltimaVezVisibility();
+        actualizarRazas();
+        actualizarProvincias();
+        actualizarMunicipios();
+
+        el.fechaInput.value = d.fecha || '';
+        el.nombre.value = d.nombre || '';
+        el.edad.value = d.edad || '';
+        el.sexo.value = d.sexo || '';
+        if (d.especie && el.especie.querySelector('option[value="' + d.especie + '"]')) {
+            el.especie.value = d.especie;
+        }
+        el.especieOtro.value = d.especieOtro || '';
+        if (el.especie.value === 'otro') el.fieldEspecieOtro.style.display = 'block';
+        if (d.raza && el.raza.querySelector('option[value="' + d.raza + '"]')) {
+            el.raza.value = d.raza;
+        }
+        el.razaOtro.value = d.razaOtro || '';
+        if (el.raza.value === 'Otra') el.fieldRazaOtro.style.display = 'block';
+        el.tamano.value = d.tamano || '';
+        el.san1.checked = !!d.san1;
+        el.san2.checked = !!d.san2;
+        el.san3.checked = !!d.san3;
+        el.senias.value = d.senias || '';
+        el.ultimaVez.value = d.ultimaVez || '';
+        if (d.provincia && el.provincia.querySelector('option[value="' + d.provincia + '"]')) {
+            el.provincia.value = d.provincia;
+        }
+        actualizarMunicipios();
+        if (d.municipio && el.municipio.querySelector('option[value="' + d.municipio + '"]')) {
+            el.municipio.value = d.municipio;
+        }
+        el.direccion.value = d.direccion || '';
+        el.telefono.value = d.telefono || '';
+        el.tutor.value = d.tutor || '';
+
+        restaurando = false;
+        actualizarTodo();
     }
 
     function generarTexto() {
@@ -961,6 +1064,8 @@
         this.value = '';
         actualizarFotosPrevisualizacion();
         actualizarTexto();
+        guardarDraft();
+        limpiarErrorCampo(el.cuadrosFoto ? el.cuadrosFoto.closest('.wpm-field') : null);
     });
 
     el.fotosCamara.addEventListener('change', function() {
@@ -975,6 +1080,8 @@
         this.value = '';
         actualizarFotosPrevisualizacion();
         actualizarTexto();
+        guardarDraft();
+        limpiarErrorCampo(el.cuadrosFoto ? el.cuadrosFoto.closest('.wpm-field') : null);
     });
 
     var inputsParaActualizar = [
@@ -1097,30 +1204,69 @@
        Descarga y Compartir
        ============================================ */
 
+    var ERROR_MESSAGES = {
+        nombre: 'El nombre del animal es obligatorio',
+        edad: 'La edad aproximada es obligatoria',
+        telefono: 'Ingresa un número de teléfono válido (ej: +53 5 1234567)',
+        tamano: 'Selecciona un tamaño',
+        sexo: 'Selecciona el sexo',
+        provincia: 'Selecciona una provincia',
+        municipio: 'Selecciona un municipio',
+    };
+
+    function validarTelefono(v) {
+        return /^\+?\d[\d\s\-()]{5,}$/.test(v);
+    }
+
+    function limpiarErrorCampo(field) {
+        if (!field) return;
+        field.classList.remove('wpm-field-error');
+        var msg = field.querySelector('.wpm-err-msg');
+        if (msg) msg.remove();
+    }
+
     function limpiarErrores() {
         var fields = document.querySelectorAll('.wpm-field-error');
         for (var i = 0; i < fields.length; i++) {
             fields[i].classList.remove('wpm-field-error');
         }
+        var msgs = document.querySelectorAll('.wpm-err-msg');
+        for (var j = 0; j < msgs.length; j++) {
+            msgs[j].remove();
+        }
+    }
+
+    function agregarMensajeError(parent, texto) {
+        if (!parent) return;
+        parent.classList.add('wpm-field-error');
+        var p = document.createElement('p');
+        p.className = 'wpm-err-msg';
+        p.textContent = texto;
+        parent.appendChild(p);
     }
 
     function resaltarErrores() {
         limpiarErrores();
         var required = [
-            { el: el.nombre, parent: el.nombre ? el.nombre.closest('.wpm-field') || el.nombre.parentElement : null },
-            { el: el.edad, parent: el.edad ? el.edad.closest('.wpm-field') || el.edad.parentElement : null },
-            { el: el.telefono, parent: el.telefono ? el.telefono.closest('.wpm-field') || el.telefono.parentElement : null },
-            { el: el.tamano, parent: el.tamano ? el.tamano.closest('.wpm-field') || el.tamano.parentElement : null },
-            { el: el.sexo, parent: el.sexo ? el.sexo.closest('.wpm-field') || el.sexo.parentElement : null },
-            { el: el.provincia, parent: el.provincia ? el.provincia.closest('.wpm-field') || el.provincia.parentElement : null },
-            { el: el.municipio, parent: el.municipio ? el.municipio.closest('.wpm-field') || el.municipio.parentElement : null },
+            { key: 'nombre', el: el.nombre, parent: el.nombre ? el.nombre.closest('.wpm-field') || el.nombre.parentElement : null },
+            { key: 'edad', el: el.edad, parent: el.edad ? el.edad.closest('.wpm-field') || el.edad.parentElement : null },
+            { key: 'telefono', el: el.telefono, parent: el.telefono ? el.telefono.closest('.wpm-field') || el.telefono.parentElement : null },
+            { key: 'tamano', el: el.tamano, parent: el.tamano ? el.tamano.closest('.wpm-field') || el.tamano.parentElement : null },
+            { key: 'sexo', el: el.sexo, parent: el.sexo ? el.sexo.closest('.wpm-field') || el.sexo.parentElement : null },
+            { key: 'provincia', el: el.provincia, parent: el.provincia ? el.provincia.closest('.wpm-field') || el.provincia.parentElement : null },
+            { key: 'municipio', el: el.municipio, parent: el.municipio ? el.municipio.closest('.wpm-field') || el.municipio.parentElement : null },
         ];
         for (var i = 0; i < required.length; i++) {
             var r = required[i];
             var val = r.el ? (r.el.value || '').trim() : '';
-            if (!val && r.parent) {
-                r.parent.classList.add('wpm-field-error');
+            var invalido = !val || (r.key === 'telefono' && !validarTelefono(val));
+            if (invalido) {
+                agregarMensajeError(r.parent, ERROR_MESSAGES[r.key]);
             }
+        }
+        var fotosField = el.cuadrosFoto ? el.cuadrosFoto.closest('.wpm-field') : null;
+        if (fotos.length === 0 && fotosField) {
+            agregarMensajeError(fotosField, 'Agrega al menos 1 foto');
         }
     }
 
@@ -1142,26 +1288,22 @@
 
         limpiarErrores();
 
-        if (fotos.length === 0) {
-            mostrarEnBoton(btn, 'Agrega al menos 1 foto', 'error', 2500, function() {
-                btn.innerHTML = origHtml;
-                btn.disabled = false;
-            });
-            return;
-        }
-
         var camposFaltantes = [];
         if (!el.nombre.value.trim()) camposFaltantes.push('Nombre');
         if (!el.edad.value.trim()) camposFaltantes.push('Edad');
-        if (!el.telefono.value.trim()) camposFaltantes.push('Tel\u00e9fono');
+        if (!el.telefono.value.trim() || !validarTelefono(el.telefono.value.trim())) camposFaltantes.push('Tel\u00e9fono');
         if (!el.tamano.value) camposFaltantes.push('Tama\u00f1o');
         if (!el.sexo.value) camposFaltantes.push('Sexo');
         if (!el.provincia.value) camposFaltantes.push('Provincia');
         if (!el.municipio.value) camposFaltantes.push('Municipio');
+        if (fotos.length === 0) camposFaltantes.push('Foto');
 
         if (camposFaltantes.length > 0) {
             resaltarErrores();
-            mostrarEnBoton(btn, 'Faltan campos obligatorios', 'error', 3000, function() {
+            var mensajeBoton = camposFaltantes.length === 1 && camposFaltantes[0] === 'Foto'
+                ? 'Agrega al menos 1 foto'
+                : 'Faltan campos obligatorios';
+            mostrarEnBoton(btn, mensajeBoton, 'error', 3000, function() {
                 btn.innerHTML = origHtml;
                 btn.disabled = false;
             });
@@ -1246,6 +1388,7 @@
                 link.click();
                 document.body.removeChild(link);
                 guardarReporte(dataUrl, nombreArchivo);
+                borrarDraft();
                 limpiarTodo();
                 mostrarEnBoton(el.btnDescargar, '\u2713 Descargado', 'success', 2500, restaurarBtn);
             }
@@ -1259,6 +1402,7 @@
                 compartirOAbrir(dataUrl, nombreArchivo, function(exito) {
                     if (exito) {
                         guardarReporte(dataUrl, nombreArchivo);
+                        borrarDraft();
                         limpiarTodo();
                         mostrarEnBoton(el.btnCompartir, '\u2713 Compartido', 'success', 2500, restaurarBtn);
                     } else {
@@ -1303,12 +1447,10 @@
             .catch(function() { cb(false); });
     }
 
-    el.btnCopiarTexto.addEventListener('click', function() {
-        var texto = el.textoGenerado.value;
-        if (!texto.trim()) return;
+    function copiarTexto(btn, texto) {
+        if (!btn || !texto || !texto.trim()) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(texto).then(function() {
-                var btn = el.btnCopiarTexto;
                 var orig = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
                 btn.classList.add('wpm-btn-copy-success');
@@ -1318,6 +1460,10 @@
                 }, 2000);
             }).catch(function() {});
         }
+    }
+
+    el.btnCopiarTexto.addEventListener('click', function() {
+        copiarTexto(el.btnCopiarTexto, el.textoGenerado.value);
     });
 
     /* ============================================
@@ -1479,20 +1625,7 @@
     });
 
     el.btnCopiarDetailTexto.addEventListener('click', function() {
-        var texto = el.detailTexto.value;
-        if (!texto.trim()) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(texto).then(function() {
-                var btn = el.btnCopiarDetailTexto;
-                var orig = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
-                btn.classList.add('wpm-btn-copy-success');
-                setTimeout(function() {
-                    btn.innerHTML = orig;
-                    btn.classList.remove('wpm-btn-copy-success');
-                }, 2000);
-            }).catch(function() {});
-        }
+        copiarTexto(el.btnCopiarDetailTexto, el.detailTexto.value);
     });
 
     el.btnReportes.addEventListener('click', function() {
@@ -1536,14 +1669,172 @@
         if (e.key === 'Escape') {
             if (el.detailOverlay.style.display !== 'none' && el.detailOverlay.style.display !== '') cerrarDetail();
             else if (el.reportesOverlay.style.display !== 'none' && el.reportesOverlay.style.display !== '') cerrarReportes();
+            else if (embedOverlay && embedOverlay.style.display !== 'none' && embedOverlay.style.display !== '') cerrarModal(embedOverlay);
+            else if (infoOverlay && infoOverlay.style.display !== 'none' && infoOverlay.style.display !== '') cerrarModal(infoOverlay);
+            else if (terminosOverlay && terminosOverlay.style.display !== 'none' && terminosOverlay.style.display !== '') cerrarModal(terminosOverlay);
         }
     });
 
     // Limpiar errores al empezar a escribir
     document.addEventListener('input', function(e) {
-        var field = e.target.closest('.wpm-field-error');
-        if (field) field.classList.remove('wpm-field-error');
+        limpiarErrorCampo(e.target.closest('.wpm-field-error'));
     });
+
+    /* ============================================
+       Modales — Embeber, Información, Términos
+       ============================================ */
+
+    var embedOverlay = document.getElementById('wpm-embed-overlay');
+    var embedClose = document.getElementById('wpm-embed-close');
+    var embedCode = document.getElementById('wpm-embed-code');
+    var btnCopiarEmbed = document.getElementById('wpm-btn-copiar-embed');
+    var btnEmbed = document.getElementById('wpm-btn-embed');
+
+    var infoOverlay = document.getElementById('wpm-info-overlay');
+    var infoClose = document.getElementById('wpm-info-close');
+    var infoBody = document.getElementById('wpm-info-body');
+    var btnInfo = document.getElementById('wpm-btn-info');
+
+    var terminosOverlay = document.getElementById('wpm-terminos-overlay');
+    var terminosClose = document.getElementById('wpm-terminos-close');
+    var btnTerminos = document.getElementById('wpm-btn-terminos');
+
+    function bloquearScroll() {
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function desbloquearScroll() {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+    }
+
+    function abrirModal(overlay, focusEl) {
+        if (!overlay) return;
+        overlay.style.display = 'flex';
+        bloquearScroll();
+        el._lastFocus = document.activeElement;
+        setTimeout(function() {
+            if (focusEl) focusEl.focus();
+        }, 50);
+    }
+
+    function cerrarModal(overlay) {
+        if (!overlay) return;
+        overlay.style.display = 'none';
+        desbloquearScroll();
+        if (el._lastFocus) el._lastFocus.focus();
+    }
+
+    if (embedCode) {
+        embedCode.value = '<iframe src="https://reportesbacanos.vercel.app/?embed=1" width="100%" height="900" style="border:none;border-radius:12px" title="Reportes Bacanos - Creador de Carteles"></iframe>';
+    }
+
+    if (btnEmbed) {
+        btnEmbed.addEventListener('click', function(e) { e.preventDefault(); abrirModal(embedOverlay, embedClose); });
+    }
+    if (embedClose) embedClose.addEventListener('click', function() { cerrarModal(embedOverlay); });
+    if (embedOverlay) {
+        embedOverlay.addEventListener('click', function(e) { if (e.target === embedOverlay) cerrarModal(embedOverlay); });
+        embedOverlay.addEventListener('keydown', trapearFocus(embedOverlay));
+    }
+    if (btnCopiarEmbed && embedCode) {
+        btnCopiarEmbed.addEventListener('click', function() {
+            copiarTexto(btnCopiarEmbed, embedCode.value);
+        });
+    }
+
+    if (btnInfo) {
+        btnInfo.addEventListener('click', function(e) {
+            e.preventDefault();
+            abrirModal(infoOverlay, infoClose);
+            if (infoBody && !infoBody.dataset.cargado) {
+                infoBody.dataset.cargado = '1';
+                var md = typeof README_CONTENT !== 'undefined' ? README_CONTENT : '';
+                var renderMd = function() {
+                    if (typeof marked !== 'undefined') {
+                        infoBody.innerHTML = marked.parse(md);
+                    } else {
+                        infoBody.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#999"><i class="fas fa-exclamation-triangle" style="font-size:32px"></i><p style="margin-top:12px">No se pudo cargar la información.</p></div>';
+                    }
+                };
+                if (md) {
+                    if (typeof marked !== 'undefined') {
+                        renderMd();
+                    } else {
+                        var script = document.createElement('script');
+                        script.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
+                        script.onload = renderMd;
+                        script.onerror = renderMd;
+                        document.body.appendChild(script);
+                    }
+                } else {
+                    renderMd();
+                }
+            }
+        });
+    }
+    if (infoClose) infoClose.addEventListener('click', function() { cerrarModal(infoOverlay); });
+    if (infoOverlay) {
+        infoOverlay.addEventListener('click', function(e) { if (e.target === infoOverlay) cerrarModal(infoOverlay); });
+        infoOverlay.addEventListener('keydown', trapearFocus(infoOverlay));
+    }
+
+    if (btnTerminos) {
+        btnTerminos.addEventListener('click', function(e) { e.preventDefault(); abrirModal(terminosOverlay, terminosClose); });
+    }
+    if (terminosClose) terminosClose.addEventListener('click', function() { cerrarModal(terminosOverlay); });
+    if (terminosOverlay) {
+        terminosOverlay.addEventListener('click', function(e) { if (e.target === terminosOverlay) cerrarModal(terminosOverlay); });
+        terminosOverlay.addEventListener('keydown', trapearFocus(terminosOverlay));
+    }
+
+    /* ============================================
+       Tema — Claro / Oscuro / Sistema
+       ============================================ */
+
+    var TEMA_KEY = 'wpm_theme';
+    var btnTema = document.getElementById('wpm-btn-tema');
+    var temaMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var TEMAS = ['light', 'dark', 'system'];
+    var TEMA_ICONOS = { light: 'fa-sun', dark: 'fa-moon', system: 'fa-desktop' };
+    var TEMA_LABELS = { light: 'Tema claro', dark: 'Tema oscuro', system: 'Tema del sistema' };
+
+    function temaGuardado() {
+        try { return localStorage.getItem(TEMA_KEY) || 'system'; } catch (e) { return 'system'; }
+    }
+
+    function aplicarTema(pref) {
+        var dark = pref === 'dark' || (pref === 'system' && temaMedia && temaMedia.matches);
+        document.documentElement.classList.toggle('wpm-dark', dark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = dark ? '#121212' : '#e74c3c';
+        var manifestLink = document.querySelector('link[rel="manifest"]');
+        if (manifestLink) manifestLink.href = dark ? 'manifest-dark.json' : 'manifest-light.json';
+        if (btnTema) {
+            btnTema.innerHTML = '<i class="fas ' + TEMA_ICONOS[pref] + '"></i>';
+            btnTema.title = TEMA_LABELS[pref] + ' (haz clic para cambiar)';
+            btnTema.setAttribute('aria-label', TEMA_LABELS[pref]);
+        }
+    }
+
+    if (btnTema) {
+        btnTema.addEventListener('click', function() {
+            var actual = temaGuardado();
+            var idx = TEMAS.indexOf(actual);
+            var next = TEMAS[(idx + 1) % TEMAS.length];
+            try { localStorage.setItem(TEMA_KEY, next); } catch (e) {}
+            aplicarTema(next);
+        });
+    }
+
+    if (temaMedia && temaMedia.addEventListener) {
+        temaMedia.addEventListener('change', function() {
+            if (temaGuardado() === 'system') aplicarTema('system');
+        });
+    }
+
+    aplicarTema(temaGuardado());
 
     /* ============================================
        Inicialización
@@ -1559,6 +1850,30 @@
         el.fieldUltimaVez.style.display = 'block';
     } else {
         el.fieldUltimaVez.style.display = 'none';
+    }
+
+    var draft = obtenerDraft();
+    if (draftTieneDatos(draft)) {
+        var draftBanner = document.getElementById('wpm-draft-banner');
+        var draftBannerFotos = document.getElementById('wpm-draft-banner-fotos');
+        var btnDraftContinuar = document.getElementById('wpm-btn-draft-continuar');
+        var btnDraftDescartar = document.getElementById('wpm-btn-draft-descartar');
+        if (draftBanner) {
+            if (draft.conFotos && draftBannerFotos) draftBannerFotos.style.display = 'block';
+            draftBanner.style.display = 'flex';
+        }
+        if (btnDraftContinuar) {
+            btnDraftContinuar.addEventListener('click', function() {
+                aplicarDraft(draft);
+                if (draftBanner) draftBanner.style.display = 'none';
+            });
+        }
+        if (btnDraftDescartar) {
+            btnDraftDescartar.addEventListener('click', function() {
+                borrarDraft();
+                if (draftBanner) draftBanner.style.display = 'none';
+            });
+        }
     }
 
     var resizeTimer;

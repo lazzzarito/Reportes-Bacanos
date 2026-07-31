@@ -1542,294 +1542,301 @@ html::-webkit-scrollbar {
         animation: wpm-slide-up 0.3s ease;
     }
 }
-@media (prefers-color-scheme: dark) {
-    .wpm-generator-wrapper {
+/* Tema manual (toggle en el header): la clase wpm-dark se controla desde js/app.js */
+html.wpm-dark {
+    color-scheme: dark;
+}
+
+html:not(.wpm-dark) {
+    color-scheme: light;
+}
+
+html.wpm-dark .wpm-generator-wrapper{
         background: #121212;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
-    .wpm-generator-wrapper .wpm-form-panel {
+html.wpm-dark .wpm-generator-wrapper .wpm-form-panel{
         background: #121212;
         border-right-color: #2a2a2a;
     }
 
-    .wpm-generator-wrapper .wpm-preview-panel {
+html.wpm-dark .wpm-generator-wrapper .wpm-preview-panel{
         background: #121212;
     }
 
-    .wpm-generator-wrapper .wpm-titulo-form {
+html.wpm-dark .wpm-generator-wrapper .wpm-titulo-form{
         color: #e0e0e0;
     }
 
-    .wpm-generator-wrapper .wpm-titulo-preview {
+html.wpm-dark .wpm-generator-wrapper .wpm-titulo-preview{
         color: #e0e0e0;
     }
 
-    .wpm-generator-wrapper .wpm-titulo-preview i {
+html.wpm-dark .wpm-generator-wrapper .wpm-titulo-preview i{
         color: #e74c3c;
     }
 
-    .wpm-generator-wrapper .wpm-titulo-form,
-    .wpm-generator-wrapper .wpm-titulo-preview {
+html.wpm-dark .wpm-generator-wrapper .wpm-titulo-form,
+    html.wpm-dark .wpm-generator-wrapper .wpm-titulo-preview{
         border-bottom-color: #333;
     }
 
-    .wpm-generator-wrapper .wpm-field label {
+html.wpm-dark .wpm-generator-wrapper .wpm-field label{
         color: #bbb;
     }
 
-    .wpm-generator-wrapper .wpm-field label i {
+html.wpm-dark .wpm-generator-wrapper .wpm-field label i{
         color: #666;
     }
 
-    .wpm-generator-wrapper .wpm-select,
-    .wpm-generator-wrapper .wpm-input,
-    .wpm-generator-wrapper .wpm-textarea {
+html.wpm-dark .wpm-generator-wrapper .wpm-select,
+    html.wpm-dark .wpm-generator-wrapper .wpm-input,
+    html.wpm-dark .wpm-generator-wrapper .wpm-textarea{
         border-color: #333;
         background: #242424;
         color: #ddd;
     }
 
-    .wpm-generator-wrapper .wpm-checkbox-label {
+html.wpm-dark .wpm-generator-wrapper .wpm-checkbox-label{
         border-color: #333;
         color: #bbb;
         background: #222;
     }
 
-    .wpm-generator-wrapper .wpm-checkbox-label:has(input:checked) {
+html.wpm-dark .wpm-generator-wrapper .wpm-checkbox-label:has(input:checked){
         border-color: #e74c3c;
         background: #2a1f0e;
         color: var(--wpm-accent);
     }
 
-    .wpm-generator-wrapper .wpm-opcional {
+html.wpm-dark .wpm-generator-wrapper .wpm-opcional{
         color: #555;
     }
 
-    .wpm-generator-wrapper .wpm-cuadro-foto {
+html.wpm-dark .wpm-generator-wrapper .wpm-cuadro-foto{
         border-color: #333;
         background: #1e1e1e;
     }
 
-    .wpm-generator-wrapper .wpm-cuadro-foto:hover {
+html.wpm-dark .wpm-generator-wrapper .wpm-cuadro-foto:hover{
         background: #2a1f0e;
         border-color: #e74c3c;
     }
 
-    .wpm-generator-wrapper .wpm-cuadro-foto i {
+html.wpm-dark .wpm-generator-wrapper .wpm-cuadro-foto i{
         color: #555;
     }
 
-    .wpm-generator-wrapper .wpm-cuadro-foto.has-foto {
+html.wpm-dark .wpm-generator-wrapper .wpm-cuadro-foto.has-foto{
         border-color: #333;
     }
 
-    .wpm-generator-wrapper .wpm-texto-gen label {
+html.wpm-dark .wpm-generator-wrapper .wpm-texto-gen label{
         color: #bbb;
     }
 
-    .wpm-generator-wrapper .wpm-textarea-gen {
+html.wpm-dark .wpm-generator-wrapper .wpm-textarea-gen{
         border-color: #333;
         background: #242424;
         color: #ddd;
     }
 
-    .wpm-generator-wrapper .wpm-plantilla {
+html.wpm-dark .wpm-generator-wrapper .wpm-plantilla{
         background: #fff;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
 
-    .wpm-generator-wrapper .wpm-resize-handle {
+html.wpm-dark .wpm-generator-wrapper .wpm-resize-handle{
         background: rgba(60, 60, 60, 0.8);
         color: #ccc;
     }
 
-    .wpm-generator-wrapper .wpm-resize-handle:hover,
-    .wpm-generator-wrapper .wpm-resize-handle:active {
+html.wpm-dark .wpm-generator-wrapper .wpm-resize-handle:hover,
+    html.wpm-dark .wpm-generator-wrapper .wpm-resize-handle:active{
         background: rgba(80, 80, 80, 0.95) !important;
     }
 
 
 
-    .wpm-generator-wrapper .wpm-titulo-form i::before,
-    .wpm-generator-wrapper .wpm-titulo-preview i::before,
-    .wpm-generator-wrapper .wpm-texto-gen label i::before,
-    .wpm-reportes-header h2 i::before {
+html.wpm-dark .wpm-generator-wrapper .wpm-titulo-form i::before,
+    html.wpm-dark .wpm-generator-wrapper .wpm-titulo-preview i::before,
+    html.wpm-dark .wpm-generator-wrapper .wpm-texto-gen label i::before,
+    html.wpm-dark .wpm-reportes-header h2 i::before{
         filter: none !important;
     }
 
-    .wpm-generator-wrapper .wpm-titulo-form i {
+html.wpm-dark .wpm-generator-wrapper .wpm-titulo-form i{
         color: #e74c3c;
     }
 
-    .wpm-generator-wrapper .wpm-texto-gen label i {
+html.wpm-dark .wpm-generator-wrapper .wpm-texto-gen label i{
         color: #e74c3c;
     }
 
-    body {
+html.wpm-dark body{
         background: #121212;
     }
 
-    .bac-header {
+html.wpm-dark .bac-header{
         background: rgba(18, 18, 18, 0.85);
         border-bottom-color: #2a2a2a;
     }
 
-    .bac-hero-title {
+html.wpm-dark .bac-hero-title{
         color: #e0e0e0;
     }
 
-    .bac-header-icon {
+html.wpm-dark .bac-header-icon{
         color: #bbb;
         background: rgba(255, 255, 255, 0.08);
     }
 
-    .bac-header-icon:hover {
+html.wpm-dark .bac-header-icon:hover{
         background: rgba(255, 255, 255, 0.15);
         color: #fff;
     }
 
-    .bac-footer {
+html.wpm-dark .bac-footer{
         background: #121212;
         border-top-color: #2a2a2a;
     }
 
-    .bac-footer-inner {
+html.wpm-dark .bac-footer-inner{
         color: #666;
     }
 
-    .bac-footer-credit {
+html.wpm-dark .bac-footer-credit{
         color: #888;
     }
 
-    .bac-footer-credit:hover {
+html.wpm-dark .bac-footer-credit:hover{
         color: #e74c3c;
     }
 
-    .bac-preloader {
+html.wpm-dark .bac-preloader{
         background: #121212;
     }
 
-    .bac-hero-title {
+html.wpm-dark .bac-hero-title{
         color: #e0e0e0;
     }
 
-    .bac-hero-sub {
+html.wpm-dark .bac-hero-sub{
         color: #999;
     }
 
-    .wpm-generator-wrapper .wpm-info-legal p {
+html.wpm-dark .wpm-generator-wrapper .wpm-info-legal p{
         color: #555;
     }
 
-    .wpm-reportes-panel,
-    .wpm-reportes-detail-panel {
+html.wpm-dark .wpm-reportes-panel,
+    html.wpm-dark .wpm-reportes-detail-panel{
         background: #1a1a1a;
     }
 
-    .wpm-reportes-header,
-    .wpm-reportes-detail-header {
+html.wpm-dark .wpm-reportes-header,
+    html.wpm-dark .wpm-reportes-detail-header{
         border-bottom-color: #333;
     }
 
-    .wpm-reportes-header h2,
-    .wpm-reportes-detail-header h2 {
+html.wpm-dark .wpm-reportes-header h2,
+    html.wpm-dark .wpm-reportes-detail-header h2{
         color: #e0e0e0;
     }
 
-    .wpm-reportes-close {
+html.wpm-dark .wpm-reportes-close{
         background: #333;
         color: #999;
     }
 
-    .wpm-reportes-close:hover {
+html.wpm-dark .wpm-reportes-close:hover{
         background: #444;
         color: #fff;
     }
 
-    .wpm-reporte-card {
+html.wpm-dark .wpm-reporte-card{
         background: #242424;
     }
 
-    .wpm-reporte-card-nombre {
+html.wpm-dark .wpm-reporte-card-nombre{
         color: #e0e0e0;
     }
 
-    .wpm-reporte-card-tipo {
+html.wpm-dark .wpm-reporte-card-tipo{
         color: #666;
     }
 
-    .wpm-reporte-card-img {
+html.wpm-dark .wpm-reporte-card-img{
         background: #1e1e1e;
     }
 
-    .wpm-reportes-detail-body .wpm-textarea-gen {
+html.wpm-dark .wpm-reportes-detail-body .wpm-textarea-gen{
         border-color: #333;
         background: #242424;
         color: #ddd;
     }
 
-    .wpm-reportes-detail-body .wpm-btn-copy-text {
+html.wpm-dark .wpm-reportes-detail-body .wpm-btn-copy-text{
         background: rgba(200,200,200,0.3);
     }
 
-    .wpm-reportes-detail-body .wpm-btn-copy-text:hover {
+html.wpm-dark .wpm-reportes-detail-body .wpm-btn-copy-text:hover{
         background: rgba(200,200,200,0.45);
     }
 
-    .wpm-reportes-detail-body .wpm-btn-copy-text.wpm-btn-copy-success {
+html.wpm-dark .wpm-reportes-detail-body .wpm-btn-copy-text.wpm-btn-copy-success{
         background: #27ae60;
     }
 
-    .wpm-reporte-detail-eliminar {
+html.wpm-dark .wpm-reporte-detail-eliminar{
         border-color: #e74c3c;
         color: #e74c3c;
     }
 
-    .wpm-reporte-detail-eliminar:hover {
+html.wpm-dark .wpm-reporte-detail-eliminar:hover{
         background: #e74c3c;
         color: #fff;
     }
 
-    .wpm-textarea-gen,
-    .wpm-reportes-detail-body .wpm-textarea-gen {
+html.wpm-dark .wpm-textarea-gen,
+    html.wpm-dark .wpm-reportes-detail-body .wpm-textarea-gen{
         scrollbar-color: rgba(255,255,255,0.15) transparent;
     }
 
-    .wpm-textarea-gen::-webkit-scrollbar-thumb,
-    .wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar-thumb {
+html.wpm-dark .wpm-textarea-gen::-webkit-scrollbar-thumb,
+    html.wpm-dark .wpm-reportes-detail-body .wpm-textarea-gen::-webkit-scrollbar-thumb{
         background: rgba(255,255,255,0.15);
     }
 
-    .wpm-info-body.markdown-body {
+html.wpm-dark .wpm-info-body.markdown-body{
         color: #c9d1d9;
     }
 
-    .wpm-info-body.markdown-body a {
+html.wpm-dark .wpm-info-body.markdown-body a{
         color: #58a6ff;
     }
 
-    .wpm-info-body.markdown-body h1,
-    .wpm-info-body.markdown-body h2 {
+html.wpm-dark .wpm-info-body.markdown-body h1,
+    html.wpm-dark .wpm-info-body.markdown-body h2{
         border-bottom-color: #21262d;
     }
 
-    .wpm-info-body.markdown-body img {
+html.wpm-dark .wpm-info-body.markdown-body img{
         background: transparent;
     }
 
-    .wpm-terminos-body {
+html.wpm-dark .wpm-terminos-body{
         color: #c9d1d9;
     }
 
-    .wpm-terminos-body h3 {
+html.wpm-dark .wpm-terminos-body h3{
         color: #e0e0e0;
     }
 
-    .wpm-terminos-body a {
+html.wpm-dark .wpm-terminos-body a{
         color: #58a6ff;
     }
-}
 
 .wpm-generator-wrapper .wpm-field-extra {
     margin-top: 6px;
@@ -2143,6 +2150,173 @@ html::-webkit-scrollbar {
 @keyframes wpm-camara-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
+}
+
+/* ============================================
+   Sprint 1 — Tooltips, errores, draft, tema
+   ============================================ */
+
+.wpm-generator-wrapper .wpm-tooltip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ccc;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: help;
+    position: relative;
+    flex-shrink: 0;
+    user-select: none;
+    line-height: 1;
+}
+
+.wpm-generator-wrapper .wpm-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.88);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    padding: 6px 10px;
+    border-radius: 6px;
+    width: max-content;
+    max-width: 240px;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.wpm-generator-wrapper .wpm-tooltip:hover::after,
+.wpm-generator-wrapper .wpm-tooltip:focus::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+.wpm-generator-wrapper .wpm-tooltip:focus {
+    outline: 2px solid var(--wpm-accent);
+    outline-offset: 1px;
+}
+
+.wpm-generator-wrapper .wpm-err-msg {
+    margin: 6px 0 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: #e74c3c;
+    line-height: 1.4;
+}
+
+.wpm-generator-wrapper .wpm-draft-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 2px solid var(--wpm-accent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--wpm-accent) 10%, transparent);
+}
+
+.wpm-generator-wrapper .wpm-draft-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.wpm-generator-wrapper .wpm-draft-banner-text p {
+    font-size: 12px;
+    color: #555;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.wpm-generator-wrapper .wpm-draft-banner-text p i {
+    color: var(--wpm-accent);
+    font-size: 14px;
+}
+
+.wpm-generator-wrapper .wpm-draft-banner-text .wpm-draft-banner-sub {
+    font-size: 11px;
+    color: #888;
+}
+
+.wpm-generator-wrapper .wpm-draft-banner-acciones {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.wpm-generator-wrapper .wpm-btn-draft {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.wpm-generator-wrapper .wpm-btn-draft-continuar {
+    background: var(--wpm-accent);
+    color: #fff;
+}
+
+.wpm-generator-wrapper .wpm-btn-draft-continuar:hover {
+    background: color-mix(in srgb, var(--wpm-accent) 80%, #000);
+}
+
+.wpm-generator-wrapper .wpm-btn-draft-descartar {
+    background: transparent;
+    color: #888;
+    border: 1px solid #ccc;
+}
+
+.wpm-generator-wrapper .wpm-btn-draft-descartar:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.bac-header-icon-btn {
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+html.wpm-dark .wpm-generator-wrapper .wpm-tooltip {
+    background: #555;
+}
+
+html.wpm-dark .wpm-generator-wrapper .wpm-draft-banner-text p {
+    color: #bbb;
+}
+
+html.wpm-dark .wpm-generator-wrapper .wpm-draft-banner-text .wpm-draft-banner-sub {
+    color: #777;
+}
+
+html.wpm-dark .wpm-generator-wrapper .wpm-btn-draft-descartar {
+    color: #999;
+    border-color: #444;
+}
+
+html.wpm-dark .wpm-generator-wrapper .wpm-btn-draft-descartar:hover {
+    background: #333;
+    color: #fff;
 }
 
 
